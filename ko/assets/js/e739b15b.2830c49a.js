@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunktuyaopen_io_website=self.webpackChunktuyaopen_io_website||[]).push([["2382"],{43578(e){e.exports=JSON.parse('{"blogBasePath":"/ko/faq","blogTitle":"FAQ","authorsListPath":"/ko/faq/authors"}')}}]);
