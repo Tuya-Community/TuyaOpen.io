@@ -497,11 +497,19 @@ export default function DeskBuddyLanding() {
                     fetchPriority="high"
                   />
                 </figure>
-                <div className={styles.heroFloatScreen}>
-                  <Screen
-                    src={`/img/deskbuddy/ui/conversation_idle.png`}
-                    alt={screens[1]?.caption || 'DeskBuddy idle face'}
-                  />
+                <div className={styles.heroFloatRow}>
+                  <div className={styles.heroFloatScreen}>
+                    <Screen
+                      src={`/img/deskbuddy/ui/conversation_idle.png`}
+                      alt={screens[1]?.caption || 'DeskBuddy idle face'}
+                    />
+                  </div>
+                  <div className={clsx(styles.heroFloatScreen, styles.heroFloatApp)}>
+                    <AppArt id="radio" />
+                  </div>
+                  <div className={clsx(styles.heroFloatScreen, styles.heroFloatApp, styles.heroFloatAppFar)}>
+                    <AppArt id="clock" />
+                  </div>
                 </div>
                 <ul className={styles.heroChips}>
                   {c.hero.floatChips.map((chip) => (
