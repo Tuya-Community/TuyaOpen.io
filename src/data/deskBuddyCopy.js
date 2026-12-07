@@ -589,7 +589,7 @@ deskBuddyCopy.zh = {
   dev: {
     ...deskBuddyCopy.en.dev,
     label: '开发',
-    title: '由你构建。',
+    title: '你的创意, 由你来构建',
     body: 'TuyaOpen IDE 提供完整的 SDK 与示例工程，配合 Vibe Coding 即可轻松完成开发。',
     highlights: ['支持 VS Code、Cursor、Kiro 编辑器插件'],
     primaryCta: '打开 TuyaOpen IDE',
