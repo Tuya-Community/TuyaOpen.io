@@ -74,45 +74,33 @@ function AppArt({ id }) {
     case 'radio':
       return (
         <svg viewBox="0 0 360 360" aria-hidden="true">
-          <text x="56" y="98" className={styles.appSmallText}>
-            FM
+          <g stroke="#5b9dff" strokeWidth="5" strokeLinecap="round" fill="none">
+            <path d="M152 76a40 40 0 0 1 56 0" />
+            <path d="M160 84a28 28 0 0 1 40 0" />
+            <path d="M169 93a16 16 0 0 1 22 0" />
+          </g>
+          <circle cx="180" cy="104" r="5" fill="#5b9dff" />
+          <circle cx="250" cy="74" r="4" fill="#ff5a5a" />
+          <text x="304" y="80" textAnchor="end" fontSize="16" fontWeight="700" letterSpacing="2" fill="#ff8a8a">
+            LIVE
           </text>
-          <rect x="100" y="80" width="34" height="24" rx="6" fill="none" stroke="#3a4150" strokeWidth="2" />
-          <text x="117" y="97" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5b9dff">
-            ST
+          <text x="180" y="178" textAnchor="middle" fontSize="44" fontWeight="700" fill="#ffffff">
+            Lo-Fi Beats
           </text>
-          <text x="304" y="98" textAnchor="end" className={styles.appSmallText}>
-            MHz
+          <text x="180" y="212" textAnchor="middle" className={styles.appSmallText}>
+            Chillhop station
           </text>
-          {[8, 13, 18, 23].map((h, i) => (
-            <rect
-              key={i}
-              x={56 + i * 10}
-              y={132 - h}
-              width="5"
-              height={h}
-              rx="1.5"
-              fill={i === 3 ? '#5b9dff' : '#3a4150'}
-            />
-          ))}
-          <text x="180" y="216" textAnchor="middle" className={styles.appBigText}>
-            98.7
-          </text>
-          <path d="M185 240h12l-6 11z" fill="#5b9dff" />
-          <rect x="56" y="262" width="248" height="3" rx="1.5" fill="#2a2f38" />
-          <rect x="56" y="262" width="135" height="3" rx="1.5" fill="#5b9dff" opacity="0.85" />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <rect key={i} x={56 + i * 35.4} y="256" width="2" height="15" rx="1" fill="#3a4150" />
-          ))}
-          <text x="56" y="298" fontSize="16" fontWeight="600" fill="#5a6373">
-            88
-          </text>
-          <text x="304" y="298" textAnchor="end" fontSize="16" fontWeight="600" fill="#5a6373">
-            108
-          </text>
-          <circle cx="168" cy="318" r="3.5" fill="#3a4150" />
-          <circle cx="180" cy="318" r="4.5" fill="#5b9dff" />
-          <circle cx="192" cy="318" r="3.5" fill="#3a4150" />
+          <rect x="72" y="246" width="216" height="6" rx="3" fill="#2a2f38" />
+          <rect x="72" y="246" width="140" height="6" rx="3" fill="#5b9dff" opacity="0.9" />
+          <circle cx="212" cy="249" r="7" fill="#ffffff" />
+          <g fill="#c9d2de">
+            <rect x="100" y="296" width="5" height="20" rx="2.5" />
+            <path d="M126 296v20l-19-10z" />
+            <rect x="255" y="296" width="5" height="20" rx="2.5" />
+            <path d="M234 296v20l19-10z" />
+          </g>
+          <circle cx="180" cy="306" r="24" fill="#5b9dff" />
+          <path d="M173 294l19 12-19 12z" fill="#ffffff" />
         </svg>
       )
     case 'stocks':
