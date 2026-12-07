@@ -172,6 +172,8 @@ export const deskBuddyCopy = {
       diagramTitle: "What's under the hood",
       diagramCaption:
         'Hardware stack architecture — GD32H7 core, GD32VW553 wireless, dual cameras and the full power path.',
+      diagramZoom: 'Enlarge diagram',
+      closeLabel: 'Close',
     },
     dev: {
       label: 'Develop',
@@ -581,6 +583,8 @@ deskBuddyCopy.zh = {
     diagramAlt: 'DeskBuddy 硬件堆叠架构图——GD32H779、GD32VW553、双摄、显示屏与电源管理',
     diagramTitle: '机身内部一览',
     diagramCaption: '硬件堆叠架构——GD32H7 主控、GD32VW553 无线、双摄与完整电源链路。',
+    diagramZoom: '放大查看',
+    closeLabel: '关闭',
   },
   dev: {
     ...deskBuddyCopy.en.dev,

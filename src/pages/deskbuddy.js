@@ -367,6 +367,7 @@ export default function DeskBuddyLanding() {
   const [activeScreen, setActiveScreen] = useState(0)
   const [galleryPaused, setGalleryPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [diagramOpen, setDiagramOpen] = useState(false)
 
   const lp = useCallback((path) => localePath(locale, path), [locale])
   const ogImage = `${siteConfig.url}/img/deskbuddy/deskbuddy-hero.jpg`
@@ -380,6 +381,24 @@ export default function DeskBuddyLanding() {
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
+
+  useEffect(() => {
+    if (!diagramOpen) {
+      return undefined
+    }
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setDiagramOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [diagramOpen])
 
   useEffect(() => {
     const root = pageRef.current
@@ -708,14 +727,21 @@ export default function DeskBuddyLanding() {
             </div>
             <figure className={clsx(styles.hardwareDiagram, styles.reveal)}>
               <h3 className={styles.hardwareDiagramTitle}>{c.hardware.diagramTitle}</h3>
-              <img
-                src={c.hardware.diagram}
-                alt={c.hardware.diagramAlt}
-                width="1280"
-                height="1016"
-                loading="lazy"
-                decoding="async"
-              />
+              <button
+                type="button"
+                className={styles.diagramZoom}
+                onClick={() => setDiagramOpen(true)}
+                aria-label={c.hardware.diagramZoom}
+              >
+                <img
+                  src={c.hardware.diagram}
+                  alt={c.hardware.diagramAlt}
+                  width="1280"
+                  height="1016"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
               <figcaption>{c.hardware.diagramCaption}</figcaption>
             </figure>
           </section>
@@ -829,6 +855,25 @@ export default function DeskBuddyLanding() {
             </div>
           </section>
         </main>
+        {diagramOpen ? (
+          <div
+            className={styles.lightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label={c.hardware.diagramAlt}
+            onClick={() => setDiagramOpen(false)}
+          >
+            <img src={c.hardware.diagram} alt={c.hardware.diagramAlt} />
+            <button
+              type="button"
+              className={styles.lightboxClose}
+              onClick={() => setDiagramOpen(false)}
+              aria-label={c.hardware.closeLabel}
+            >
+              ×
+            </button>
+          </div>
+        ) : null}
       </div>
     </Layout>
   )
