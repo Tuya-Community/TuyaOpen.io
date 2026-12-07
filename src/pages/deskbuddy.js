@@ -57,6 +57,319 @@ function Screen({ src, alt, className }) {
   return <img className={clsx(styles.roundScreen, className)} src={src} alt={alt} loading="lazy" decoding="async" />
 }
 
+const TILES_2048 = [
+  { v: '2', bg: '#eee4da', fg: '#776e65', fs: 30 },
+  { v: '4', bg: '#ede0c8', fg: '#776e65', fs: 30 },
+  { v: '8', bg: '#f2b179', fg: '#ffffff', fs: 30 },
+  { v: '16', bg: '#f59563', fg: '#ffffff', fs: 28 },
+  { v: '32', bg: '#f67c5f', fg: '#ffffff', fs: 28 },
+  { v: '64', bg: '#f65e3b', fg: '#ffffff', fs: 28 },
+  { v: '128', bg: '#edcf72', fg: '#ffffff', fs: 23 },
+  { v: '256', bg: '#edcc61', fg: '#ffffff', fs: 23 },
+  { v: '2048', bg: '#edc22e', fg: '#ffffff', fs: 19 },
+]
+
+function AppArt({ id }) {
+  switch (id) {
+    case 'radio':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <text x="56" y="98" className={styles.appSmallText}>
+            FM
+          </text>
+          <rect x="100" y="80" width="34" height="24" rx="6" fill="none" stroke="#3a4150" strokeWidth="2" />
+          <text x="117" y="97" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5b9dff">
+            ST
+          </text>
+          <text x="304" y="98" textAnchor="end" className={styles.appSmallText}>
+            MHz
+          </text>
+          {[8, 13, 18, 23].map((h, i) => (
+            <rect
+              key={i}
+              x={56 + i * 10}
+              y={132 - h}
+              width="5"
+              height={h}
+              rx="1.5"
+              fill={i === 3 ? '#5b9dff' : '#3a4150'}
+            />
+          ))}
+          <text x="180" y="216" textAnchor="middle" className={styles.appBigText}>
+            98.7
+          </text>
+          <path d="M185 240h12l-6 11z" fill="#5b9dff" />
+          <rect x="56" y="262" width="248" height="3" rx="1.5" fill="#2a2f38" />
+          <rect x="56" y="262" width="135" height="3" rx="1.5" fill="#5b9dff" opacity="0.85" />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <rect key={i} x={56 + i * 35.4} y="256" width="2" height="15" rx="1" fill="#3a4150" />
+          ))}
+          <text x="56" y="298" fontSize="16" fontWeight="600" fill="#5a6373">
+            88
+          </text>
+          <text x="304" y="298" textAnchor="end" fontSize="16" fontWeight="600" fill="#5a6373">
+            108
+          </text>
+          <circle cx="168" cy="318" r="3.5" fill="#3a4150" />
+          <circle cx="180" cy="318" r="4.5" fill="#5b9dff" />
+          <circle cx="192" cy="318" r="3.5" fill="#3a4150" />
+        </svg>
+      )
+    case 'stocks':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <text x="56" y="110" className={styles.appRowText}>
+            TUYA
+          </text>
+          <text x="304" y="110" textAnchor="end" className={styles.appUpText}>
+            +2.41%
+          </text>
+          <text x="56" y="146" className={styles.appSmallText}>
+            GD32
+          </text>
+          <text x="304" y="146" textAnchor="end" className={styles.appUpText}>
+            +0.86%
+          </text>
+          <polygon
+            points="48,306 48,238 104,204 150,220 206,166 252,182 312,128 312,306"
+            fill="rgba(53, 208, 127, 0.12)"
+          />
+          <polyline
+            points="48,238 104,204 150,220 206,166 252,182 312,128"
+            fill="none"
+            stroke="#35d07f"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect x="48" y="306" width="264" height="2" rx="1" fill="#2a2f38" />
+        </svg>
+      )
+    case 'weather':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <g stroke="#ffcf5c" strokeWidth="5" strokeLinecap="round">
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
+              const rad = (angle * Math.PI) / 180
+              return (
+                <line
+                  key={angle}
+                  x1={128 + Math.cos(rad) * 54}
+                  y1={128 + Math.sin(rad) * 54}
+                  x2={128 + Math.cos(rad) * 70}
+                  y2={128 + Math.sin(rad) * 70}
+                />
+              )
+            })}
+          </g>
+          <circle cx="128" cy="128" r="42" fill="#ffcf5c" />
+          <g fill="#dfe6f0">
+            <ellipse cx="216" cy="198" rx="62" ry="32" />
+            <ellipse cx="170" cy="210" rx="46" ry="26" />
+            <ellipse cx="254" cy="212" rx="40" ry="24" />
+          </g>
+          <text x="180" y="312" textAnchor="middle" className={styles.appBigText}>
+            23°
+          </text>
+        </svg>
+      )
+    case 'clock':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          {Array.from({ length: 12 }).map((_, i) => {
+            const rad = (i * 30 * Math.PI) / 180 - Math.PI / 2
+            const major = i % 3 === 0
+            const inner = major ? 100 : 108
+            return (
+              <line
+                key={i}
+                x1={180 + Math.cos(rad) * inner}
+                y1={180 + Math.sin(rad) * inner}
+                x2={180 + Math.cos(rad) * 122}
+                y2={180 + Math.sin(rad) * 122}
+                stroke={major ? '#f2f5fa' : '#3a4150'}
+                strokeWidth={major ? 7 : 4}
+                strokeLinecap="round"
+              />
+            )
+          })}
+          <g strokeLinecap="round">
+            <line
+              x1="180"
+              y1="180"
+              x2="180"
+              y2="124"
+              stroke="#f2f5fa"
+              strokeWidth="12"
+              transform="rotate(305 180 180)"
+            />
+            <line x1="180" y1="180" x2="180" y2="92" stroke="#f2f5fa" strokeWidth="8" transform="rotate(60 180 180)" />
+            <line x1="180" y1="180" x2="180" y2="76" stroke="#5b9dff" strokeWidth="4" transform="rotate(204 180 180)" />
+            <line x1="180" y1="180" x2="180" y2="198" stroke="#5b9dff" strokeWidth="4" transform="rotate(24 180 180)" />
+          </g>
+          <circle cx="180" cy="180" r="9" fill="#f2f5fa" />
+          <circle cx="180" cy="180" r="4" fill="#5b9dff" />
+          <text x="180" y="258" textAnchor="middle" fontSize="17" fontWeight="600" letterSpacing="2" fill="#5a6373">
+            DEC 6
+          </text>
+        </svg>
+      )
+    case 'pet':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <text x="142" y="78" textAnchor="middle" fill="#ff6b81" fontSize="26">
+            ♥
+          </text>
+          <text x="180" y="74" textAnchor="middle" fill="#ff8b9a" fontSize="32">
+            ♥
+          </text>
+          <text x="218" y="78" textAnchor="middle" fill="#ff6b81" fontSize="26">
+            ♥
+          </text>
+          <g fill="#f2f5fa">
+            <rect x="150" y="140" width="60" height="96" rx="8" />
+            <rect x="128" y="164" width="104" height="52" rx="10" />
+          </g>
+          <rect x="152" y="164" width="14" height="20" rx="3" fill="#0a0c10" />
+          <rect x="194" y="164" width="14" height="20" rx="3" fill="#0a0c10" />
+          <rect x="171" y="192" width="18" height="10" rx="2" fill="#ffcf5c" />
+          <rect x="150" y="236" width="26" height="14" rx="4" fill="#c9d2de" />
+          <rect x="184" y="236" width="26" height="14" rx="4" fill="#c9d2de" />
+          <rect x="104" y="254" width="152" height="5" rx="2.5" fill="#2a2f38" />
+        </svg>
+      )
+    case 'timer':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <circle cx="180" cy="180" r="104" fill="none" stroke="#22262e" strokeWidth="16" />
+          <circle
+            cx="180"
+            cy="180"
+            r="104"
+            fill="none"
+            stroke="#5b9dff"
+            strokeWidth="16"
+            strokeLinecap="round"
+            strokeDasharray="408 653"
+            transform="rotate(-90 180 180)"
+          />
+          <text x="180" y="198" textAnchor="middle" className={styles.appBigText}>
+            04:32
+          </text>
+        </svg>
+      )
+    case 'assistant':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <defs>
+            <radialGradient id="dbOrbGlow" cx="38%" cy="30%" r="78%">
+              <stop offset="0%" stopColor="#a8ccff" />
+              <stop offset="42%" stopColor="#5b9dff" />
+              <stop offset="100%" stopColor="#2f5fd0" />
+            </radialGradient>
+          </defs>
+          <circle cx="180" cy="172" r="112" fill="none" stroke="rgba(91, 157, 255, 0.14)" strokeWidth="3" />
+          <circle cx="180" cy="172" r="88" fill="none" stroke="rgba(91, 157, 255, 0.24)" strokeWidth="3" />
+          <circle cx="180" cy="172" r="62" fill="url(#dbOrbGlow)" />
+          {[12, 26, 42, 26, 12].map((h, i) => (
+            <rect
+              key={i}
+              x={151 + i * 13}
+              y={172 - h / 2}
+              width="6"
+              height={h}
+              rx="3"
+              fill="rgba(255, 255, 255, 0.92)"
+            />
+          ))}
+          <text x="180" y="304" textAnchor="middle" className={styles.appSmallText}>
+            LISTENING
+          </text>
+        </svg>
+      )
+    case 'flappy':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <text x="180" y="96" textAnchor="middle" className={styles.appScoreText}>
+            12
+          </text>
+          <g fill="#3ddc6a">
+            <rect x="236" y="0" width="46" height="118" />
+            <rect x="230" y="118" width="58" height="20" rx="4" />
+            <rect x="86" y="242" width="46" height="120" />
+            <rect x="80" y="222" width="58" height="20" rx="4" />
+          </g>
+          <g>
+            <rect x="140" y="168" width="58" height="40" rx="14" fill="#ffd34d" />
+            <circle cx="184" cy="180" r="9" fill="#ffffff" />
+            <circle cx="186" cy="180" r="4" fill="#0a0c10" />
+            <path d="M198 186l16 8-16 8z" fill="#ff8b3d" />
+            <path d="M146 178q-14 6 0 14 6-8 0-14" fill="#f2b93d" />
+          </g>
+          <rect x="0" y="316" width="360" height="4" fill="#2a3a2f" />
+        </svg>
+      )
+    case 'game2048':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          {TILES_2048.map((tile, i) => {
+            const x = 57 + (i % 3) * 86
+            const y = 57 + Math.floor(i / 3) * 86
+            return (
+              <g key={tile.v}>
+                <rect x={x} y={y} width="74" height="74" rx="10" fill={tile.bg} />
+                <text
+                  x={x + 37}
+                  y={y + 37 + tile.fs * 0.35}
+                  textAnchor="middle"
+                  fill={tile.fg}
+                  fontSize={tile.fs}
+                  fontWeight="700"
+                >
+                  {tile.v}
+                </text>
+              </g>
+            )
+          })}
+        </svg>
+      )
+    case 'music':
+      return (
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <text x="180" y="66" textAnchor="middle" className={styles.appSmallText}>
+            Night Drive
+          </text>
+          <circle cx="180" cy="172" r="64" fill="#12151b" stroke="#2b3039" strokeWidth="3" />
+          <circle cx="180" cy="172" r="48" fill="none" stroke="#1f242c" strokeWidth="2" />
+          <circle cx="180" cy="172" r="18" fill="#08090b" stroke="#2b3039" strokeWidth="3" />
+          <circle cx="180" cy="172" r="8" fill="#2b3039" />
+          <path
+            d="M124 172a56 56 0 0 1 22-44"
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.16)"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          {[26, 54, 38, 66, 30, 58, 22].map((h, i) => (
+            <rect
+              key={i}
+              className={styles.appEqBar}
+              x={93 + i * 26}
+              y={312 - h}
+              width="14"
+              height={h}
+              rx="4"
+              fill="#5b9dff"
+              style={{ animationDelay: `${i * 0.12}s` }}
+            />
+          ))}
+        </svg>
+      )
+    default:
+      return null
+  }
+}
+
 export default function DeskBuddyLanding() {
   const { i18n, siteConfig } = useDocusaurusContext()
   const locale = i18n.currentLocale === 'zh' || i18n.currentLocale === 'ko' ? i18n.currentLocale : 'en'
@@ -184,13 +497,6 @@ export default function DeskBuddyLanding() {
                     {c.hero.secondaryCta}
                   </Link>
                 </div>
-                <p className={styles.availability}>
-                  <span className={styles.availabilityDot} aria-hidden="true" />
-                  <strong>{c.hero.availability}</strong>
-                  <a className={styles.availabilityNote} href={lp(c.hero.storeUrl)}>
-                    {c.hero.availabilityNote}
-                  </a>
-                </p>
               </div>
               <div className={styles.heroMedia}>
                 <figure className={styles.heroFigure}>
@@ -256,24 +562,48 @@ export default function DeskBuddyLanding() {
               </div>
               <div className={clsx(styles.faceStage, styles.reveal)}>
                 <div className={styles.faceHalo} aria-hidden="true" />
-                <div className={styles.faceDevice}>
+                <div className={styles.faceUnit}>
                   <span className={styles.faceWheel} aria-hidden="true" />
-                  <span className={styles.faceCam} aria-hidden="true" />
-                  <span className={styles.faceSensor} aria-hidden="true" />
-                  <div className={styles.faceScreen}>
-                    {screens.map((screen, index) => (
-                      <img
-                        key={screen.id}
-                        className={clsx(styles.faceImg, activeScreen === index && styles.faceImgActive)}
-                        src={screen.src}
-                        alt={screen.label}
-                        loading={index === 0 ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                    ))}
+                  <div className={styles.faceDevice}>
+                    <span className={styles.faceCam} aria-hidden="true" />
+                    <span className={styles.faceSensor} aria-hidden="true" />
+                    <div className={styles.faceScreen}>
+                      {screens.map((screen, index) => (
+                        <img
+                          key={screen.id}
+                          className={clsx(styles.faceImg, activeScreen === index && styles.faceImgActive)}
+                          src={screen.src}
+                          alt={screen.label}
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* Apps lineup */}
+          <section className={styles.appsSection} aria-label={c.apps.title}>
+            <div className={styles.appsInner}>
+              <div className={clsx(styles.appsHead, styles.reveal)}>
+                <h2 className={clsx(styles.h2, styles.h2OnDark)}>{c.apps.title}</h2>
+                <p className={clsx(styles.lede, styles.ledeOnDark)}>{c.apps.body}</p>
+              </div>
+              <ul className={styles.appsGrid}>
+                {c.apps.items.map((app) => (
+                  <li key={app.id} className={styles.reveal}>
+                    <figure className={styles.appCard}>
+                      <div className={styles.appScreen}>
+                        <AppArt id={app.id} />
+                      </div>
+                      <figcaption>{app.label}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
@@ -316,8 +646,10 @@ export default function DeskBuddyLanding() {
                 }
                 return (
                   <article key={item.id} className={clsx(styles.featureCard, styles.reveal)}>
-                    <h3 className={styles.h3}>{item.title}</h3>
-                    <p className={styles.cardBody}>{item.body}</p>
+                    <div className={styles.featureCardCopy}>
+                      <h3 className={styles.h3}>{item.title}</h3>
+                      <p className={styles.cardBody}>{item.body}</p>
+                    </div>
                     {item.screens?.length ? (
                       <div className={styles.featureScreens}>
                         {item.screens.map((src) => (
@@ -379,6 +711,7 @@ export default function DeskBuddyLanding() {
               </figure>
             </div>
             <figure className={clsx(styles.hardwareDiagram, styles.reveal)}>
+              <h3 className={styles.hardwareDiagramTitle}>{c.hardware.diagramTitle}</h3>
               <img
                 src={c.hardware.diagram}
                 alt={c.hardware.diagramAlt}
@@ -397,6 +730,13 @@ export default function DeskBuddyLanding() {
               <div className={clsx(styles.devCopy, styles.reveal)}>
                 <h2 className={clsx(styles.h2, styles.h2OnDark)}>{c.dev.title}</h2>
                 <p className={clsx(styles.lede, styles.ledeOnDark)}>{c.dev.body}</p>
+                {c.dev.highlights?.length ? (
+                  <ul className={styles.devHighlights}>
+                    {c.dev.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 <div className={styles.devActions}>
                   <Link to={lp(c.dev.primaryHref)} className={styles.btnPrimary}>
                     {c.dev.primaryCta} <span aria-hidden="true">→</span>

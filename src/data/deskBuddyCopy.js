@@ -22,9 +22,6 @@ export const deskBuddyCopy = {
       primaryHref: '/tuyaopen-ide',
       secondaryCta: 'Tech specs & downloads',
       secondaryHref: '/deskbuddy/tech',
-      availability: 'Available now',
-      availabilityNote: 'Retail link coming soon',
-      storeUrl: '/gd32_deskbuddy',
       image: '/img/deskbuddy/deskbuddy-hero.jpg',
       imageAlt: 'GD32H7 DeskBuddy on a wooden desk in a bright home office',
       floatChips: ['600 MHz Cortex-M7', 'Dual cameras', 'Wi-Fi + BLE'],
@@ -79,6 +76,23 @@ export const deskBuddyCopy = {
         },
       ],
     },
+    apps: {
+      label: 'Apps',
+      title: 'One little screen, endless little apps.',
+      body: 'The round 360 × 360 display runs whatever you dream up on the TuyaOpen stack — a radio for the desk, a stock ticker for the morning, a pocket pet for the nightstand. A taste of what it could build.',
+      items: [
+        { id: 'radio', label: 'Radio' },
+        { id: 'stocks', label: 'Stocks' },
+        { id: 'weather', label: 'Weather' },
+        { id: 'clock', label: 'Clock' },
+        { id: 'pet', label: 'Virtual pet' },
+        { id: 'timer', label: 'Timer' },
+        { id: 'assistant', label: 'Assistant' },
+        { id: 'flappy', label: 'Flappy bird' },
+        { id: 'game2048', label: '2048' },
+        { id: 'music', label: 'Music' },
+      ],
+    },
     features: {
       label: 'What it does',
       title: 'Small body. Serious hardware.',
@@ -87,7 +101,7 @@ export const deskBuddyCopy = {
           id: 'voice',
           title: 'Talk naturally',
           body: 'Hold the wheel, speak, release. Audio goes through Tuya Cloud speech recognition and an AI model, and the answer comes back through the speaker — no app in the middle.',
-          screens: [conversationListen(), conversationSpeak()],
+          screens: [conversationListen()],
         },
         {
           id: 'cameras',
@@ -125,7 +139,7 @@ export const deskBuddyCopy = {
     },
     companion: {
       label: 'Where it lives',
-      title: 'Desk by day. Hand by evening. Nightstand by night.',
+      title: 'Desk by day. Nightstand by night. Your all-day personal agent.',
       body: 'At 71.9 × 64.9 × 26 mm it sits anywhere — beside the keyboard, in your palm, or on the nightstand. The face dims, the eyes close, and the room stays quiet.',
       points: [
         '450 mAh battery, USB-C charging',
@@ -137,7 +151,7 @@ export const deskBuddyCopy = {
     },
     hardware: {
       label: 'Inside',
-      title: 'Desktop-class silicon in a palm-sized shell.',
+      title: 'High-performance silicon in a palm-sized shell.',
       body: 'GigaDevice GD32H7 runs the show, with 8 MB PSRAM for animation frames and a dedicated asset flash. Wi-Fi and Bluetooth live on a GD32VW553.',
       rows: [
         ['MCU', 'GD32H779 · Arm Cortex-M7 @ 600 MHz'],
@@ -155,13 +169,15 @@ export const deskBuddyCopy = {
       imageAlt: 'DeskBuddy exploded view — round display, GD32H779 main board, battery and white shell',
       diagram: '/img/deskbuddy/deskbuddy-hardware-diagram.jpg',
       diagramAlt: 'DeskBuddy hardware stack architecture — GD32H779, GD32VW553, cameras, display and power',
+      diagramTitle: "What's under the hood",
       diagramCaption:
         'Hardware stack architecture — GD32H7 core, GD32VW553 wireless, dual cameras and the full power path.',
     },
     dev: {
       label: 'Develop',
       title: 'Yours to Build',
-      body: 'No CLI needed. The IDE offers the complete SDK and demo suite, and works easily with Vibe Coding for development.',
+      body: 'The TuyaOpen IDE offers the complete SDK and demo suite, and works easily with Vibe Coding for development.',
+      highlights: ['Works with VS Code, Cursor, Kiro editor extensions'],
       primaryCta: 'Open TuyaOpen IDE',
       primaryHref: '/tuyaopen-ide',
       secondaryCta: 'Reference code',
@@ -419,9 +435,6 @@ export const deskBuddyCopy = {
 function conversationListen() {
   return `${UI}/conversation_listen.png`
 }
-function conversationSpeak() {
-  return `${UI}/conversation_speak.png`
-}
 function settingsScreen() {
   return `${UI}/settings_0.png`
 }
@@ -451,8 +464,6 @@ deskBuddyCopy.zh = {
       '一台基于兆易创新 GD32H7、运行 TuyaOpen 的手掌大小桌面伙伴。和它说话，让它看见世界，再用 TuyaOpen IDE 重新编写它的固件。',
     primaryCta: '使用 TuyaOpen IDE 开发',
     secondaryCta: '技术规格与下载',
-    availability: '现已上市',
-    availabilityNote: '购买链接即将公布',
     imageAlt: '放在木质桌面上的 GD32H7 DeskBuddy',
   },
   specs: [
@@ -481,6 +492,24 @@ deskBuddyCopy.zh = {
       { id: 'speak', label: '回复', src: `${UI}/conversation_speak.png`, caption: '回答通过机身扬声器播放。' },
     ],
   },
+  apps: {
+    ...deskBuddyCopy.en.apps,
+    label: '应用',
+    title: '一块小屏，无数小应用。',
+    body: '这块 360 × 360 圆形屏幕能运行你在 TuyaOpen 上的任何想象——桌面上的电台、清晨的股票行情、床头的电子宠物。这里展示的只是它能力的一小部分。',
+    items: [
+      { id: 'radio', label: '电台' },
+      { id: 'stocks', label: '股票' },
+      { id: 'weather', label: '天气' },
+      { id: 'clock', label: '时钟' },
+      { id: 'pet', label: '虚拟宠物' },
+      { id: 'timer', label: '计时器' },
+      { id: 'assistant', label: '智能助理' },
+      { id: 'flappy', label: '像素鸟' },
+      { id: 'game2048', label: '2048' },
+      { id: 'music', label: '音乐' },
+    ],
+  },
   features: {
     label: '能力',
     title: '小机身，硬实力。',
@@ -489,7 +518,7 @@ deskBuddyCopy.zh = {
         id: 'voice',
         title: '自然地说话',
         body: '按住滚轮说话，松手发送。音频经过涂鸦云语音识别与大模型，回答从扬声器播放——中间不需要打开手机 App。',
-        screens: [conversationListen(), conversationSpeak()],
+        screens: [conversationListen()],
       },
       {
         id: 'cameras',
@@ -527,7 +556,7 @@ deskBuddyCopy.zh = {
   },
   companion: {
     label: '陪伴场景',
-    title: '白天在桌面，傍晚在手中，夜里在床头。',
+    title: '白天在桌面，夜晚在床头。你的全天候个人智能体。',
     body: '71.9 × 64.9 × 26 mm 的机身可以放在任何地方——键盘旁、掌心里，或床头柜上。屏幕变暗，眼睛闭上，房间安静下来。',
     points: ['450 mAh 电池，USB-C 充电', '触屏与滚轮操作，无需手机', '相册、2048 可离线使用'],
     imageAlt: '夜晚床头柜上柔和发光的 DeskBuddy',
@@ -535,7 +564,7 @@ deskBuddyCopy.zh = {
   hardware: {
     ...deskBuddyCopy.en.hardware,
     label: '内部',
-    title: '手掌大小的机身，桌面级的芯片。',
+    title: '手掌大小的机身，高性能的芯片。',
     body: '兆易创新 GD32H7 负责主控，8 MB PSRAM 承载动画帧，另有独立素材 Flash。Wi-Fi 与蓝牙由 GD32VW553 提供。',
     rows: [
       ['主控', 'GD32H779 · Arm Cortex-M7 @ 600 MHz'],
@@ -550,13 +579,15 @@ deskBuddyCopy.zh = {
     linkLabel: '完整数据手册',
     imageAlt: 'DeskBuddy 拆解堆叠图——圆形显示屏、GD32H779 主板、电池与白色外壳',
     diagramAlt: 'DeskBuddy 硬件堆叠架构图——GD32H779、GD32VW553、双摄、显示屏与电源管理',
+    diagramTitle: '机身内部一览',
     diagramCaption: '硬件堆叠架构——GD32H7 主控、GD32VW553 无线、双摄与完整电源链路。',
   },
   dev: {
     ...deskBuddyCopy.en.dev,
     label: '开发',
     title: '由你构建。',
-    body: '无需命令行——TuyaOpen IDE 提供完整的 SDK 与示例工程，配合 Vibe Coding 即可轻松完成开发。',
+    body: 'TuyaOpen IDE 提供完整的 SDK 与示例工程，配合 Vibe Coding 即可轻松完成开发。',
+    highlights: ['支持 VS Code、Cursor、Kiro 编辑器插件'],
     primaryCta: '打开 TuyaOpen IDE',
     secondaryCta: '参考代码',
     tertiaryCta: 'TuyaOpen SDK 文档',
