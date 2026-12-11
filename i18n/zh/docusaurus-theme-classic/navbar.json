@@ -95,6 +95,10 @@
     "message": "成为合作伙伴",
     "description": "Navbar item with label Partner with Us"
   },
+  "item.label.Contact Us": {
+    "message": "联系我们",
+    "description": "Navbar item with label Contact Us"
+  },
   "item.label.Tools": {
     "message": "工具",
     "description": "Navbar item with label Tools"
