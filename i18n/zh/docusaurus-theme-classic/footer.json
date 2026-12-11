@@ -151,6 +151,10 @@
     "message": "LinkedIn",
     "description": "The label of footer link with label=LinkedIn linking to https://www.linkedin.com/company/tuya-smart"
   },
+  "link.item.label.Contact Us": {
+    "message": "联系我们",
+    "description": "The label of footer link with label=Contact Us linking to /contact"
+  },
   "link.item.label.Gitee (Mirror)": {
     "message": "Gitee (Mirror)",
     "description": "The label of footer link with label=Gitee (Mirror) linking to https://gitee.com/tuya-open/TuyaOpen"

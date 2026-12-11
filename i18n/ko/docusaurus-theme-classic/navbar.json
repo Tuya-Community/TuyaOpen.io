@@ -87,6 +87,10 @@
     "message": "파트너 되기",
     "description": "Navbar item with label Partner with Us"
   },
+  "item.label.Contact Us": {
+    "message": "문의하기",
+    "description": "Navbar item with label Contact Us"
+  },
   "announcement.close": {
     "message": "공지 닫기",
     "description": "Close announcement button aria-label"
