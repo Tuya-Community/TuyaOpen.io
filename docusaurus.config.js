@@ -206,6 +206,7 @@ const config = {
             { label: 'About', to: '/about' },
             { label: 'Mission', to: '/mission' },
             { label: 'Partner with Us', to: '/partners' },
+            { label: 'Contact Us', to: '/contact' },
           ],
         },
         {
@@ -315,6 +316,10 @@ const config = {
             {
               label: 'LinkedIn',
               href: 'https://www.linkedin.com/company/tuya-smart',
+            },
+            {
+              label: 'Contact Us',
+              to: '/contact',
             },
           ],
         },

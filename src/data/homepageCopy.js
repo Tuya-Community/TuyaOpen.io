@@ -866,6 +866,20 @@ tos.py flash`,
       contributorsAriaLabel: 'View TuyaOpen contributors on GitHub',
       footerIncubator: 'TuyaOpen is an open source project incubated by',
     },
+    lead: {
+      kicker: 'Contact',
+      title: 'Start a conversation with the TuyaOpen team',
+      subtitle:
+        'Partnerships, engineering questions, events or feedback — tell us what you are building and we will get back to you.',
+      points: [
+        'Straight to the team behind TuyaOpen',
+        'Commercial and engineering inquiries welcome',
+        'We reply by email, usually within a few business days',
+      ],
+      channelsLabel: 'Prefer another channel?',
+      githubCta: 'GitHub Discussions',
+      discordCta: 'Discord',
+    },
   },
   zh: {
     metaDescription:
@@ -1673,6 +1687,15 @@ tos.py flash`,
       contributorsAriaLabel: '在 GitHub 查看 TuyaOpen 贡献者',
       footerIncubator: 'TuyaOpen 是由',
     },
+    lead: {
+      kicker: '联系我们',
+      title: '和 TuyaOpen 团队聊聊你的项目',
+      subtitle: '商务合作、技术研发、活动或社区反馈——告诉我们你在做什么，我们会尽快回复。',
+      points: ['直达 TuyaOpen 团队', '欢迎商业化与技术研发咨询', '通过邮箱回复，通常只需几个工作日'],
+      channelsLabel: '也可以通过这些渠道找到我们：',
+      githubCta: 'GitHub Discussions',
+      discordCta: 'Discord',
+    },
   },
 }
 
@@ -2048,5 +2071,13 @@ homepageCopy.ko = {
     discordButton: 'Discord 참여',
     contributorsTitle: '기여자',
     footerIncubator: 'TuyaOpen은',
+  },
+  lead: {
+    ...homepageCopy.en.lead,
+    kicker: '문의',
+    title: 'TuyaOpen 팀과 프로젝트를 이야기해 보세요',
+    subtitle: '비즈니스, 엔지니어링, 이벤트, 커뮤니티 피드백 — 무엇을 만들고 있는지 알려주시면 곧 연락드립니다.',
+    points: ['TuyaOpen 팀에게 바로 전달', '상업·기술 협력 문의 환영', '영업일 기준 며칠 내 이메일로 회신'],
+    channelsLabel: '다른 채널도 이용할 수 있어요:',
   },
 }

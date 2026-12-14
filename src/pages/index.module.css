@@ -3578,6 +3578,160 @@ video.customerStoriesMedia {
   color: var(--brand-primary);
 }
 
+/* Lead capture — last band of the homepage */
+.leadSection {
+  position: relative;
+  padding: 4.5rem 1rem 4.5rem;
+  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 72% 58% at 88% 8%, rgba(34, 211, 238, 0.13) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 62% at 6% 92%, rgba(139, 92, 246, 0.17) 0%, transparent 58%),
+    linear-gradient(180deg, #0b1020 0%, #0a0e18 52%, #070b14 100%);
+}
+
+.leadSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.leadSection > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.leadLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .leadLayout {
+    grid-template-columns: 1.02fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.leadIntro {
+  min-width: 0;
+}
+
+.leadKicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+}
+
+.leadTitle {
+  margin: 1.1rem 0 0.9rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 1px 28px rgba(167, 139, 250, 0.18);
+}
+
+.leadSubtitle {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.leadPoints {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.leadPoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  color: rgba(241, 245, 249, 0.92);
+}
+
+.leadPoints svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.24rem;
+  padding: 0.16rem;
+  border-radius: 999px;
+  color: #0b1020;
+  background: linear-gradient(135deg, #22d3ee 0%, #3393ff 60%, #8b5cf6 100%);
+}
+
+.leadChannels {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.leadChannelsLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.leadChannelLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.leadChannelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #c7d2fe !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  text-decoration: none !important;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+
+.leadChannelLink:hover {
+  color: #fff !important;
+  border-color: rgba(51, 147, 255, 0.55);
+  background: rgba(51, 147, 255, 0.12);
+}
+
+.leadFormWrap {
+  min-width: 0;
+}
+
 /* Legacy / misc */
 :global(.navbar) {
   box-shadow: none;

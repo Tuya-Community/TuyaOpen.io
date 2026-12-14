@@ -10,8 +10,10 @@ import IconHelp from '../../static/img/icons/help.svg'
 import IconOctocat from '../../static/img/icons/octocat.svg'
 import BlurText from '../components/BlurText/BlurText'
 import GradientText from '../components/GradientText/GradientText'
+import LeadForm from '../components/LeadForm/LeadForm'
 import PartnersShowcase from '../components/PartnersShowcase/PartnersShowcase'
 import { homepageCopy } from '../data/homepageCopy'
+import { LEAD_FORM_COPY } from '../data/leadFormCopy'
 import { localePath } from '../utils/localePath'
 import styles from './index.module.css'
 
@@ -1448,6 +1450,53 @@ function Home() {
                       decoding="async"
                     />
                   </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Lead capture — the last band before the footer */}
+          <section className={styles.leadSection} id="contact">
+            <div className={styles.container}>
+              <div className={styles.leadLayout}>
+                <div className={styles.leadIntro}>
+                  <span className={styles.leadKicker}>{copy.lead.kicker}</span>
+                  <h2 className={styles.leadTitle}>{copy.lead.title}</h2>
+                  <p className={styles.leadSubtitle}>{copy.lead.subtitle}</p>
+                  <ul className={styles.leadPoints}>
+                    {copy.lead.points.map((point) => (
+                      <li key={point}>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className={styles.leadChannels}>
+                    <span className={styles.leadChannelsLabel}>{copy.lead.channelsLabel}</span>
+                    <div className={styles.leadChannelLinks}>
+                      <Link className={styles.leadChannelLink} to="https://github.com/tuya/TuyaOpen/discussions">
+                        {copy.lead.githubCta}
+                        <span aria-hidden>→</span>
+                      </Link>
+                      <Link className={styles.leadChannelLink} to="https://discord.com/invite/yPPShSTttG">
+                        {copy.lead.discordCta}
+                        <span aria-hidden>→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.leadFormWrap}>
+                  <LeadForm copy={LEAD_FORM_COPY[contentLocale]} idPrefix="home-lead" />
                 </div>
               </div>
             </div>

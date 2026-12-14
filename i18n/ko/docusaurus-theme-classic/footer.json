@@ -107,6 +107,10 @@
     "message": "LinkedIn",
     "description": "The label of footer link with label=LinkedIn linking to https://www.linkedin.com/company/tuya-smart"
   },
+  "link.item.label.Contact Us": {
+    "message": "문의하기",
+    "description": "The label of footer link with label=Contact Us linking to /contact"
+  },
   "link.item.label.TuyaOpen IDE": {
     "message": "TuyaOpen IDE",
     "description": "The label of footer link with label=TuyaOpen IDE linking to /tuyaopen-ide"
