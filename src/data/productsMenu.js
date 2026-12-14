@@ -39,6 +39,13 @@ export const productsMenu = {
         items: [
           {
             icon: 'chip',
+            title: 'GD32H7 DeskBuddy',
+            subtitle: 'Agentic AI console on GD32H7 + TuyaOpen',
+            href: '/deskbuddy',
+            badge: 'New',
+          },
+          {
+            icon: 'chip',
             title: 'Tuya T5',
             subtitle: 'Flagship Wi-Fi & BT AI chip — built for TuyaOpen',
             href: '/t5-tuyaopen',
@@ -128,6 +135,13 @@ export const productsMenu = {
         items: [
           {
             icon: 'chip',
+            title: 'GD32H7 DeskBuddy',
+            subtitle: '基于 GD32H7 + TuyaOpen 的智能体 AI 桌面终端',
+            href: '/deskbuddy',
+            badge: '新品',
+          },
+          {
+            icon: 'chip',
             title: 'Tuya T5',
             subtitle: '旗舰级 Wi-Fi 与蓝牙 AI 芯片 · 为 TuyaOpen 而生',
             href: '/t5-tuyaopen',
@@ -201,6 +215,8 @@ productsMenu.ko = {
             'Open-source full-stack AIoT OS': '오픈 소스 풀스택 AIoT OS',
             'Arduino library for rapid prototyping': '빠른 프로토타이핑을 위한 Arduino 라이브러리',
             'AI hardware companion agent · formerly DuckyClaw': 'AI 하드웨어 동반 Agent · 이전 DuckyClaw',
+            'Agentic AI console on GD32H7 + TuyaOpen': 'GD32H7 + TuyaOpen 기반 에이전트 AI 콘솔',
+            '基于 GD32H7 + TuyaOpen 的智能体 AI 桌面终端': 'GD32H7 + TuyaOpen 기반 에이전트 AI 데스크 콘솔',
             'Flagship Wi-Fi & BT AI chip — built for TuyaOpen': 'TuyaOpen을 위해 설계된 플래그십 Wi-Fi 및 BT AI 칩',
             'Full Espressif platform support': 'Espressif 플랫폼 완전 지원',
             'Run TuyaOpen on Raspberry Pi & Linux': 'Raspberry Pi 및 Linux에서 TuyaOpen 실행',
@@ -209,7 +225,12 @@ productsMenu.ko = {
             'Browser-based serial & flashing': '브라우저 기반 시리얼 및 플래시 도구',
             'Per-device Tuya Cloud & AI authorization': '디바이스별 Tuya Cloud 및 AI 인증',
           }[item.subtitle] || item.subtitle,
-        badge: item.badge === 'New Release' || item.badge === '全新发布' ? '새 릴리스' : item.badge,
+        badge:
+          item.badge === 'New Release' || item.badge === '全新发布'
+            ? '새 릴리스'
+            : item.badge === 'New' || item.badge === '新品'
+              ? '신규'
+              : item.badge,
       })),
   })),
 }

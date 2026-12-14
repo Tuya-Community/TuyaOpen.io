@@ -233,6 +233,10 @@ const config = {
               href: 'https://github.com/tuya/arduino-TuyaOpen',
             },
             {
+              label: 'GD32H7 DeskBuddy',
+              to: '/deskbuddy',
+            },
+            {
               label: 'TClaw 🦞',
               to: '/tclaw',
             },
@@ -427,6 +431,10 @@ const config = {
         // build validates `to` against its own (locale-relative) route list —
         // entries here must NOT be hand-prefixed with `/zh`.
         redirects: [
+          // Stable public vanity link for the GigaDevice × TuyaOpen DeskBuddy
+          // retail QR/URL. Points at the product one-pager for now; swap `to`
+          // for the live store URL once retail goes live.
+          { from: '/gd32_deskbuddy', to: '/deskbuddy' },
           // The standalone /tyutool-guide page was replaced by the tyutool docs section.
           {
             from: '/tyutool-guide',

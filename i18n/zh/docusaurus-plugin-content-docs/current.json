@@ -119,6 +119,18 @@
     "message": "乐鑫 ESP32",
     "description": "The label for category 'Espressif ESP32' in sidebar 'hardwareSidebar'"
   },
+  "sidebar.hardwareSidebar.category.GD32": {
+    "message": "GD32",
+    "description": "The label for category 'GD32' in sidebar 'hardwareSidebar'"
+  },
+  "sidebar.hardwareSidebar.category.GD32VW553": {
+    "message": "GD32VW553",
+    "description": "The label for category 'GD32VW553' in sidebar 'hardwareSidebar'"
+  },
+  "sidebar.hardwareSidebar.category.GD32H77X": {
+    "message": "GD32H77X",
+    "description": "The label for category 'GD32H77X' in sidebar 'hardwareSidebar'"
+  },
   "sidebar.hardwareSidebar.category.Pin Mapping": {
     "message": "ESP32 引脚映射",
     "description": "The label for category 'Pin Mapping' in sidebar 'hardwareSidebar'"
@@ -230,5 +242,17 @@
   "sidebar.tclawSidebar.link.Overview": {
     "message": "简介",
     "description": "The label for link 'Overview' in sidebar 'tclawSidebar', linking to '/tclaw'"
+  },
+  "sidebar.hardwareSidebar.category.GD32VW553 Boards": {
+    "message": "开发板",
+    "description": "The label for category 'GD32VW553 Boards' in sidebar 'hardwareSidebar'"
+  },
+  "sidebar.hardwareSidebar.category.GD32H77X Boards": {
+    "message": "开发板",
+    "description": "The label for category 'GD32H77X Boards' in sidebar 'hardwareSidebar'"
+  },
+  "sidebar.hardwareSidebar.category.GD32H77X Platform Configuration": {
+    "message": "平台配置",
+    "description": "The label for category 'GD32H77X Platform Configuration' in sidebar 'hardwareSidebar'"
   }
 }

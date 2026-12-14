@@ -1,5 +1,6 @@
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import Layout from '@theme/Layout'
 import { clsx } from 'clsx'
@@ -97,6 +98,7 @@ function FireworkBurst({ className }) {
 }
 
 function Home() {
+  const { withBaseUrl } = useBaseUrlUtils()
   const { siteConfig, i18n } = useDocusaurusContext()
   const locale = i18n.currentLocale
   const contentLocale = locale === 'zh' || locale === 'ko' ? locale : 'en'
@@ -602,6 +604,62 @@ function Home() {
                 </div>
               ))}
             </div>
+          </section>
+
+          {/* DeskBuddy product spotlight */}
+          <section className={styles.deskBuddySection}>
+            <div className={clsx(styles.deskBuddyPanel, 'scroll-to-display')}>
+              <div className={styles.deskBuddyGlow} aria-hidden />
+              <div className={styles.deskBuddyCopy}>
+                <div className={styles.deskBuddyBadge}>{copy.deskBuddy.badge}</div>
+                <h2 className={styles.deskBuddyTitle}>{copy.deskBuddy.title}</h2>
+                <p className={styles.deskBuddyTagline}>{copy.deskBuddy.tagline}</p>
+                <p className={styles.deskBuddyBody}>{copy.deskBuddy.body}</p>
+                <ul className={styles.deskBuddyChips}>
+                  {copy.deskBuddy.chips.map((chip) => (
+                    <li key={chip}>{chip}</li>
+                  ))}
+                </ul>
+                <div className={styles.deskBuddyActions}>
+                  <Link to={localePath(locale, copy.deskBuddy.primaryPath)} className={styles.deskBuddyPrimary}>
+                    {copy.deskBuddy.primaryCta} →
+                  </Link>
+                  <Link to={localePath(locale, copy.deskBuddy.secondaryPath)} className={styles.deskBuddySecondary}>
+                    {copy.deskBuddy.secondaryCta}
+                  </Link>
+                </div>
+                <a href={localePath(locale, '/gd32_deskbuddy')} className={styles.deskBuddyAvailability}>
+                  <span className={styles.deskBuddyDot} aria-hidden /> {copy.deskBuddy.availability}
+                </a>
+              </div>
+              <Link
+                to={localePath(locale, copy.deskBuddy.primaryPath)}
+                className={styles.deskBuddyVisual}
+                aria-label={copy.deskBuddy.primaryCta}
+              >
+                <img
+                  src={withBaseUrl(copy.deskBuddy.image)}
+                  alt={copy.deskBuddy.imageAlt}
+                  className={styles.deskBuddyImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className={styles.deskBuddyScreen} aria-hidden>
+                  <img src={withBaseUrl(copy.deskBuddy.screen)} alt="" loading="lazy" decoding="async" />
+                </div>
+              </Link>
+            </div>
+            <figure className={styles.deskBuddyDiagram}>
+              <img
+                src={withBaseUrl(copy.deskBuddy.diagram)}
+                alt={copy.deskBuddy.diagramAlt}
+                width="1280"
+                height="1016"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{copy.deskBuddy.diagramCaption}</figcaption>
+            </figure>
           </section>
 
           {/* Benefits */}

@@ -353,6 +353,71 @@ const hardwareSidebar = [
   },
   {
     type: 'category',
+    label: 'GD32',
+    collapsed: true,
+    link: index('gd32'),
+    items: [
+      {
+        type: 'category',
+        label: 'GD32VW553',
+        collapsed: true,
+        link: index('gd32vw553'),
+        items: [
+          'hardware/gd32/gd32vw553/overview-gd32vw553',
+          'hardware/gd32/gd32vw553/quick-start',
+          'hardware/gd32/gd32vw553/pinmux',
+          'hardware/gd32/gd32vw553/board-porting',
+          {
+            type: 'category',
+            label: 'GD32VW553 Boards',
+            collapsed: true,
+            link: index('gd32vw553-boards'),
+            items: [
+              'hardware/gd32/gd32vw553/boards/lckfb-gd32vw553',
+              'hardware/gd32/gd32vw553/boards/gd32-mc-foc-vws-vw553',
+            ],
+          },
+        ],
+      },
+      {
+        type: 'category',
+        label: 'GD32H77X',
+        collapsed: true,
+        link: index('gd32h77x'),
+        items: [
+          'hardware/gd32/gd32h77x/overview-gd32h77x',
+          'hardware/gd32/gd32h77x/quick-start',
+          'hardware/gd32/gd32h77x/pinmux',
+          {
+            type: 'category',
+            label: 'GD32H77X Platform Configuration',
+            collapsed: true,
+            link: index('gd32h77x-platform-config'),
+            items: [
+              'hardware/gd32/gd32h77x/platform-config/configuration',
+              'hardware/gd32/gd32h77x/platform-config/power-startup',
+              'hardware/gd32/gd32h77x/platform-config/console',
+              'hardware/gd32/gd32h77x/platform-config/at-wireless',
+              'hardware/gd32/gd32h77x/platform-config/psram',
+              'hardware/gd32/gd32h77x/platform-config/flash-layout',
+              'hardware/gd32/gd32h77x/platform-config/display-sd-rtc',
+              'hardware/gd32/gd32h77x/platform-config/flashing',
+            ],
+          },
+          'hardware/gd32/gd32h77x/board-porting',
+          {
+            type: 'category',
+            label: 'GD32H77X Boards',
+            collapsed: true,
+            link: index('gd32h77x-boards'),
+            items: ['hardware/gd32/gd32h77x/boards/deskbuddy'],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    type: 'category',
     label: 'L511',
     collapsed: true,
     items: [
@@ -361,19 +426,13 @@ const hardwareSidebar = [
         type: 'category',
         label: 'L511C/G-Y7PM',
         collapsed: true,
-        items: [
-          'hardware/l511/l511c-g-y7pm/peripheral-mapping',
-          'hardware/l511/l511c-g-y7pm/hardware-resources',
-        ],
+        items: ['hardware/l511/l511c-g-y7pm/peripheral-mapping', 'hardware/l511/l511c-g-y7pm/hardware-resources'],
       },
       {
         type: 'category',
         label: 'L511C-Y6',
         collapsed: true,
-        items: [
-          'hardware/l511/l511c-y6/peripheral-mapping',
-          'hardware/l511/l511c-y6/hardware-resources',
-        ],
+        items: ['hardware/l511/l511c-y6/peripheral-mapping', 'hardware/l511/l511c-y6/hardware-resources'],
       },
     ],
   },
