@@ -1,5 +1,6 @@
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import Layout from '@theme/Layout'
 import { clsx } from 'clsx'
@@ -95,6 +96,7 @@ function FireworkBurst({ className }) {
 }
 
 function Home() {
+  const { withBaseUrl } = useBaseUrlUtils()
   const { siteConfig, i18n } = useDocusaurusContext()
   const locale = i18n.currentLocale
   const contentLocale = locale === 'zh' || locale === 'ko' ? locale : 'en'
@@ -634,20 +636,20 @@ function Home() {
                 aria-label={copy.deskBuddy.primaryCta}
               >
                 <img
-                  src={copy.deskBuddy.image}
+                  src={withBaseUrl(copy.deskBuddy.image)}
                   alt={copy.deskBuddy.imageAlt}
                   className={styles.deskBuddyImg}
                   loading="lazy"
                   decoding="async"
                 />
                 <div className={styles.deskBuddyScreen} aria-hidden>
-                  <img src={copy.deskBuddy.screen} alt="" loading="lazy" decoding="async" />
+                  <img src={withBaseUrl(copy.deskBuddy.screen)} alt="" loading="lazy" decoding="async" />
                 </div>
               </Link>
             </div>
             <figure className={styles.deskBuddyDiagram}>
               <img
-                src={copy.deskBuddy.diagram}
+                src={withBaseUrl(copy.deskBuddy.diagram)}
                 alt={copy.deskBuddy.diagramAlt}
                 width="1280"
                 height="1016"

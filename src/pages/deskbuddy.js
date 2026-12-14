@@ -1,5 +1,6 @@
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
+import useBaseUrl, { useBaseUrlUtils } from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import Layout from '@theme/Layout'
 import clsx from 'clsx'
@@ -54,7 +55,10 @@ const RESOURCE_ICONS = {
 }
 
 function Screen({ src, alt, className }) {
-  return <img className={clsx(styles.roundScreen, className)} src={src} alt={alt} loading="lazy" decoding="async" />
+  const imageUrl = useBaseUrl(src)
+  return (
+    <img className={clsx(styles.roundScreen, className)} src={imageUrl} alt={alt} loading="lazy" decoding="async" />
+  )
 }
 
 const TILES_2048 = [
@@ -359,6 +363,7 @@ function AppArt({ id }) {
 }
 
 export default function DeskBuddyLanding() {
+  const { withBaseUrl } = useBaseUrlUtils()
   const { i18n, siteConfig } = useDocusaurusContext()
   const locale = i18n.currentLocale === 'zh' || i18n.currentLocale === 'ko' ? i18n.currentLocale : 'en'
   const c = deskBuddyCopy[locale] || deskBuddyCopy.en
@@ -469,14 +474,14 @@ export default function DeskBuddyLanding() {
                   <span className={styles.brandGiga}>
                     <img
                       className={styles.brandGigaIcon}
-                      src="/img/deskbuddy/gigadevice-icon.png"
+                      src={withBaseUrl('/img/deskbuddy/gigadevice-icon.png')}
                       alt=""
                       width="746"
                       height="750"
                     />
                     <img
                       className={styles.brandGigaWord}
-                      src="/img/deskbuddy/gigadevice-wordmark.png"
+                      src={withBaseUrl('/img/deskbuddy/gigadevice-wordmark.png')}
                       alt="GigaDevice"
                       width="189"
                       height="44"
@@ -487,7 +492,7 @@ export default function DeskBuddyLanding() {
                   </span>
                   <img
                     className={styles.brandTuya}
-                    src="/img/home/tuyaopen-logo-dark.png"
+                    src={withBaseUrl('/img/home/tuyaopen-logo-dark.png')}
                     alt="TuyaOpen"
                     width="15549"
                     height="3701"
@@ -509,7 +514,7 @@ export default function DeskBuddyLanding() {
                 <figure className={styles.heroFigure}>
                   <img
                     className={styles.heroImg}
-                    src={c.hero.image}
+                    src={withBaseUrl(c.hero.image)}
                     alt={c.hero.imageAlt}
                     width="1536"
                     height="1024"
@@ -587,7 +592,7 @@ export default function DeskBuddyLanding() {
                         <img
                           key={screen.id}
                           className={clsx(styles.faceImg, activeScreen === index && styles.faceImgActive)}
-                          src={screen.src}
+                          src={withBaseUrl(screen.src)}
                           alt={screen.label}
                           loading={index === 0 ? 'eager' : 'lazy'}
                           decoding="async"
@@ -629,21 +634,7 @@ export default function DeskBuddyLanding() {
             </div>
             <div className={styles.featureGrid}>
               {c.features.items.map((item) => {
-                const wide = item.id === 'cameras'
                 const full = item.id === 'ota'
-                if (wide) {
-                  return (
-                    <article key={item.id} className={clsx(styles.featureCard, styles.featureCardMedia, styles.reveal)}>
-                      <div className={styles.featureCardCopy}>
-                        <h3 className={styles.h3}>{item.title}</h3>
-                        <p className={styles.cardBody}>{item.body}</p>
-                      </div>
-                      <div className={styles.featureCardImage}>
-                        <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
-                      </div>
-                    </article>
-                  )
-                }
                 if (full) {
                   return (
                     <article key={item.id} className={clsx(styles.featureCard, styles.featureCardWide, styles.reveal)}>
@@ -682,7 +673,7 @@ export default function DeskBuddyLanding() {
           <section className={styles.companionSection}>
             <div className={styles.companionInner}>
               <figure className={clsx(styles.companionMedia, styles.reveal)}>
-                <img src={c.companion.image} alt={c.companion.imageAlt} loading="lazy" decoding="async" />
+                <img src={withBaseUrl(c.companion.image)} alt={c.companion.imageAlt} loading="lazy" decoding="async" />
               </figure>
               <div className={clsx(styles.companionCopy, styles.reveal)}>
                 <h2 className={clsx(styles.h2, styles.h2OnDark)}>{c.companion.title}</h2>
@@ -716,7 +707,7 @@ export default function DeskBuddyLanding() {
               </div>
               <figure className={clsx(styles.hardwareMedia, styles.reveal)}>
                 <img
-                  src={c.hardware.image}
+                  src={withBaseUrl(c.hardware.image)}
                   alt={c.hardware.imageAlt}
                   width="1280"
                   height="839"
@@ -734,7 +725,7 @@ export default function DeskBuddyLanding() {
                 aria-label={c.hardware.diagramZoom}
               >
                 <img
-                  src={c.hardware.diagram}
+                  src={withBaseUrl(c.hardware.diagram)}
                   alt={c.hardware.diagramAlt}
                   width="1280"
                   height="1016"
@@ -785,7 +776,7 @@ export default function DeskBuddyLanding() {
                   <div className={styles.macDisplayScreen}>
                     <div className={styles.macDisplayInner}>
                       <img
-                        src={c.dev.ideImage}
+                        src={withBaseUrl(c.dev.ideImage)}
                         alt={c.dev.ideImageAlt}
                         className={styles.macDisplayImg}
                         loading="lazy"
@@ -863,7 +854,7 @@ export default function DeskBuddyLanding() {
             aria-label={c.hardware.diagramAlt}
             onClick={() => setDiagramOpen(false)}
           >
-            <img src={c.hardware.diagram} alt={c.hardware.diagramAlt} />
+            <img src={withBaseUrl(c.hardware.diagram)} alt={c.hardware.diagramAlt} />
             <button
               type="button"
               className={styles.lightboxClose}

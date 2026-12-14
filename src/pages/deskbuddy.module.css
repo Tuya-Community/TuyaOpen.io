@@ -354,13 +354,9 @@
   letter-spacing: -0.02em;
 }
 
-/* The dual-chip part name is much longer than the other spec values. */
-.specItem:first-child .specValue {
-  font-size: clamp(1rem, 1.3vw, 1.22rem);
-}
-
 .specLabel {
   font-size: 13px;
+  line-height: 1.6;
   color: var(--db-mute);
 }
 

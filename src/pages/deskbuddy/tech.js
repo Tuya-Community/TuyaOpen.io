@@ -1,5 +1,6 @@
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl'
 import useBrokenLinks from '@docusaurus/useBrokenLinks'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import Layout from '@theme/Layout'
@@ -11,10 +12,12 @@ import { localePath } from '../../utils/localePath'
 import styles from './tech.module.css'
 
 export default function DeskBuddyTech() {
+  const { withBaseUrl } = useBaseUrlUtils()
   const { i18n } = useDocusaurusContext()
   const locale = i18n.currentLocale === 'zh' || i18n.currentLocale === 'ko' ? i18n.currentLocale : 'en'
   const c = (deskBuddyCopy[locale] || deskBuddyCopy.en).tech
   const lp = useCallback((path) => localePath(locale, path), [locale])
+  const resourceHref = (path) => (path.startsWith('/downloads/') ? withBaseUrl(path) : lp(path))
   const [activeId, setActiveId] = useState(c.nav[0].id)
 
   // Raw section ids aren't known to Docusaurus' built-in anchor checker (it only
@@ -45,7 +48,7 @@ export default function DeskBuddyTech() {
   return (
     <Layout title={c.meta.title} description={c.meta.description}>
       <Head>
-        <meta name="keywords" content="DeskBuddy datasheet, GD32H7, GD32H779, TuyaOpen, your_chat_bot, OTA" />
+        <meta name="keywords" content="DeskBuddy, GD32H77E, GD32VW553, TuyaOpen, your_desk_buddy, OTA" />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={c.meta.title} />
         <meta property="og:description" content={c.meta.description} />
@@ -67,7 +70,12 @@ export default function DeskBuddyTech() {
               <h1 className={styles.heroTitle}>{c.hero.title}</h1>
               <p className={styles.heroBody}>{c.hero.body}</p>
               <div className={styles.heroActions}>
-                <a className={styles.btnPrimary} href={c.hero.primaryHref} target="_blank" rel="noopener noreferrer">
+                <a
+                  className={styles.btnPrimary}
+                  href={resourceHref(c.hero.primaryHref)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {c.hero.primaryCta}
                 </a>
                 <a className={styles.btnGhost} href={c.hero.secondaryHref} target="_blank" rel="noopener noreferrer">
@@ -80,7 +88,7 @@ export default function DeskBuddyTech() {
             </div>
             <figure className={styles.heroFigure}>
               <img
-                src="/img/deskbuddy/deskbuddy-three-view.jpg"
+                src={withBaseUrl('/img/deskbuddy/deskbuddy-three-view.jpg')}
                 alt="DeskBuddy front, side and back views"
                 width="1536"
                 height="576"
@@ -116,7 +124,7 @@ export default function DeskBuddyTech() {
               <p className={styles.intro}>{c.datasheet.intro}</p>
               <figure className={styles.diagramFigure}>
                 <img
-                  src="/img/deskbuddy/deskbuddy-hardware-diagram.jpg"
+                  src={withBaseUrl('/img/deskbuddy/deskbuddy-hardware-diagram.jpg')}
                   alt={c.datasheet.diagramAlt}
                   width="1280"
                   height="1016"
@@ -163,16 +171,65 @@ export default function DeskBuddyTech() {
               </ul>
             </section>
 
+            <section id="functions" className={styles.section} aria-labelledby="functions-heading">
+              <h2 id="functions-heading" className={styles.h2}>
+                {c.functions.title}
+              </h2>
+              <p className={styles.intro}>{c.functions.intro}</p>
+              <div>
+                {c.functions.items.map((item) => (
+                  <article key={item.id} className={styles.usageItem} aria-labelledby={`usage-${item.id}`}>
+                    <div>
+                      <h3 id={`usage-${item.id}`} className={styles.h3}>
+                        {item.title}
+                      </h3>
+                      <ol className={styles.usageSteps}>
+                        {item.steps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                    <img
+                      className={styles.usageScreen}
+                      src={withBaseUrl(item.image)}
+                      alt={item.alt}
+                      width="112"
+                      height="112"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </article>
+                ))}
+              </div>
+            </section>
+
             <section id="firmware" className={styles.section} aria-labelledby="firmware-heading">
               <h2 id="firmware-heading" className={styles.h2}>
                 {c.firmware.title}
               </h2>
               <p className={styles.intro}>{c.firmware.intro}</p>
               <dl className={styles.facts}>
-                {c.firmware.facts.map(([key, value]) => (
+                {c.firmware.facts.map(([key, value, tutorial]) => (
                   <div key={key} className={styles.factRow}>
                     <dt>{key}</dt>
-                    <dd>{value}</dd>
+                    <dd>
+                      {typeof value === 'string' ? (
+                        value
+                      ) : (
+                        <>
+                          {value.before}
+                          <strong>{value.emphasis}</strong>
+                          {value.after}
+                        </>
+                      )}
+                      {tutorial && (
+                        <div>
+                          <Link className={styles.stepLink} to={lp(tutorial.href)}>
+                            {tutorial.label} <span aria-hidden="true">→</span>
+                          </Link>
+                        </div>
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -198,7 +255,7 @@ export default function DeskBuddyTech() {
                     <a
                       key={item.id}
                       className={styles.downloadCard}
-                      href={item.href}
+                      href={resourceHref(item.href)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -210,49 +267,6 @@ export default function DeskBuddyTech() {
                     </Link>
                   )
                 })}
-              </div>
-            </section>
-
-            <section id="get-started" className={styles.section} aria-labelledby="get-started-heading">
-              <h2 id="get-started-heading" className={styles.h2}>
-                {c.getStarted.title}
-              </h2>
-              <ol className={styles.steps}>
-                {c.getStarted.steps.map((step, index) => (
-                  <li key={step.title} className={styles.step}>
-                    <span className={styles.stepNum} aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <div className={styles.stepBody}>
-                      <h3 className={styles.stepTitle}>{step.title}</h3>
-                      <p>{step.body}</p>
-                      {step.code ? (
-                        <pre className={styles.code}>
-                          <code>{step.code}</code>
-                        </pre>
-                      ) : null}
-                      {step.linkLabel && step.linkHref ? (
-                        <a className={styles.stepLink} href={step.linkHref} target="_blank" rel="noopener noreferrer">
-                          {step.linkLabel} <span aria-hidden="true">→</span>
-                        </a>
-                      ) : null}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section id="faq" className={styles.section} aria-labelledby="faq-heading">
-              <h2 id="faq-heading" className={styles.h2}>
-                {c.faq.title}
-              </h2>
-              <div className={styles.faqList}>
-                {c.faq.items.map((item) => (
-                  <details key={item.q} className={styles.faqItem}>
-                    <summary className={styles.faqQuestion}>{item.q}</summary>
-                    <p className={styles.faqAnswer}>{item.a}</p>
-                  </details>
-                ))}
               </div>
             </section>
 
