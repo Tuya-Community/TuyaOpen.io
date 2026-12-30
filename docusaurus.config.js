@@ -431,6 +431,10 @@ const config = {
         // build validates `to` against its own (locale-relative) route list —
         // entries here must NOT be hand-prefixed with `/zh`.
         redirects: [
+          {
+            from: ['/docs/hardware/jieli/board-configuration', '/docs/hardware/jieli/storage-ota', '/docs/hardware/jieli/pinmux-resources'],
+            to: '/docs/hardware/jieli/ac79-devkitboard-peripheral-guide',
+          },
           // Stable public vanity link for the GigaDevice × TuyaOpen DeskBuddy
           // retail QR/URL. Points at the product one-pager for now; swap `to`
           // for the live store URL once retail goes live.

@@ -1,6 +1,7 @@
 ---
-title: AC792N_Develop_Board Peripheral Mapping and Development Guide
-description: "AC792N / WL83 pin mapping and usage per peripheral: GPIO, UART, IIC, ADC, SPI, PWM, timer, display, touch and camera."
+toc_max_heading_level: 3
+title: AC792N Development Board
+description: "AC792N_Develop_Board wiring, peripheral settings, Flash partitions, OTA and board porting."
 keywords:
   - ac792n-develop-board
   - ac792n
@@ -14,439 +15,373 @@ keywords:
   - mipi-dsi
 ---
 
-# AC792N_Develop_Board (AC792N / WL83) peripheral mapping and development guide
+The AC792N development board (`AC792N_Develop_Board`) uses the JieLi WL83 platform for Wi-Fi, Bluetooth and voice applications. It provides a MIPI-DSI display interface and MIPI-CSI2 and DVP camera connectors for AI applications with touch and image capture.
 
-AC792N uses the AC7926A reference profile for WL83.
+<figure>
+  <img src="/img/boards/jieli-ac792n-develop-board/jieli-ac792n-develop-board.png" alt="AC792N Development Board" loading="eager" />
+  <figcaption className="text--italic text--center">AC792N Development Board</figcaption>
+</figure>
 
-- Board directory — `boards/JIELI/AC792N_Develop_Board/`
-- Build profile — `boards/JIELI/config/AC792N_Develop_Board.config`
+## Software configuration {/* #peripheral-configuration */}
 
-TKL calculates each flat GPIO number as `16 x port index + bit`. WL83 supports PC0-PC13 on port C and PF0-PF5 on port F. See the GPIO table for USB pad numbers. The tables list the numbers TKL accepts. Check the chip package and board schematic for pin availability.
+[Select a configuration](/docs/tos-tools/tos-guide#config-choice) in the application directory. Choose the ChatBot preset for the chatbot or the board preset for peripheral examples.
 
-## Board pins fixed at build time
+<table className="hw-config-flag-table">
+  <tbody>
+    <tr><th>Board preset</th><td><a style={{overflowWrap: "anywhere"}} href="https://github.com/tuya/TuyaOpen/blob/master/boards/JIELI/config/AC792N_Develop_Board.config">boards/JIELI/config/AC792N_Develop_Board.config</a></td></tr>
+    <tr><th>ChatBot</th><td><a style={{overflowWrap: "anywhere"}} href="https://github.com/tuya/TuyaOpen/blob/master/apps/tuya.ai/your_chat_bot/config/JIELI_AC792N_Develop_Board.config">apps/tuya.ai/your_chat_bot/config/JIELI_AC792N_Develop_Board.config</a></td></tr>
+    <tr><th>BSP source</th><td><a style={{overflowWrap: "anywhere"}} href="https://github.com/tuya/TuyaOpen/tree/master/boards/JIELI/AC792N_Develop_Board">boards/JIELI/AC792N_Develop_Board</a></td></tr>
+  </tbody>
+</table>
 
-| Pin | Function | Defined in |
-| --- | --- | --- |
-| PD1 (49) / PE11 (75) | Log console (`SDK uart0` TX / RX, 115200 8N1) | `CONFIG_JIELI_BOARD_LOG_UART_PORT=0`; PE11 (75) is shared with CAM1 `PWDN`, so CSI-2 sets `TCFG_UART0_RX_IO` to `-1` |
-| HUSB DPB (112) / DMB (113) | USB device: mass storage and optional CDC-ACM | `CONFIG_JIELI_BOARD_USB_ROLE=host` -> `TCFG_HUSB_DEVICE` |
-| PB0 (16) / PB1 (17) | MIPI-DSI reset / backlight (ST7701S 480x800) | `CONFIG_JIELI_BOARD_DISPLAY_RESET_IO` / `_BACKLIGHT_IO` |
-| PA1 (1) / PA2 (2) / PA3 (3) / PE6 (70) | Touch CST3240 (IIC0 SCL / SDA / INT / RST) | `boards/JIELI/AC792N_Develop_Board/board_ex_module.c` (`ENABLE_TP=y`) |
-| PC7 (39) / PC6 (38) / PC9 (41) | MIC1 ADC0 P / N, bias MICBIASA | `boards/JIELI/AC792N_Develop_Board/audio_config.h` |
-| PC11 (43) / PC12 (44) / PC10 (42) | MIC2 ADC1 P / N, bias MICBIASB; active capture channel | `boards/JIELI/AC792N_Develop_Board/audio_config.h` |
-| PE15 (79) | Audio PA mute, active low, 300 ms release delay | `boards/JIELI/AC792N_Develop_Board/audio_config.h` |
-| PD0 (48) | Button K1, ADC0 channel 0, pressed range 0-96 | `boards/JIELI/AC792N_Develop_Board/board_com_api.c` |
+After editing `CONFIG_` options, reselect the preset and rebuild. The board defaults are in the BSP directory’s `Kconfig`.
 
-The board configures both microphones but captures audio only from ADC1 (MIC2). The SDK ADC driver returns an error if both channels are enabled.
+ChatBot enables the setup guide by default (`CONFIG_ENABLE_AI_CHAT_GUI_GUIDED_WECHAT=y`). On first boot, select a language and follow the prompts to check authorization and connect to Wi-Fi. Activated devices with a saved language normally open the chat screen directly.
 
-`CONFIG_JIELI_UART_LOG_BAUDRATE` sets the UART log baud rate (default 115200). Enable `CONFIG_ENABLE_JIELI_USB_CDC_LOG` (default `n`) to redirect `tkl_log_output()` from UART to USB CDC-ACM. The CDC port appears a few seconds after power-up.
+---
 
-## Peripheral configuration overview
+## Hardware overview {/* #hardware-overview */}
 
-| Peripheral | Configuration | Runtime pin change (`tkl_io_pinmux_config()`) |
-| --- | --- | --- |
-| **GPIO / ADC / TIMER** | Call `tkl_*_init()` in the application | ADC requires `tkl_io_pinmux_config(pin, TUYA_ADC0)` before `init` |
-| `TUYA_UART_NUM_0` (`SDK uart0`) | Reserved for system log console (configured in `boards/JIELI/AC792N_Develop_Board/Kconfig`) | No (shared with debug console; RX disabled when CSI-2 is enabled) |
-| `TUYA_UART_NUM_1` (`SDK uart2`) | Call `tkl_uart_init()` in the application | Yes, call `tkl_io_pinmux_config()` for `TUYA_UART1_TX` / `_RX` before `init` |
-| `TUYA_I2C_NUM_0` / `_1` | Default pins in board `Kconfig`; call `tkl_i2c_init()` in code | Yes, call `tkl_io_pinmux_config()` before `tkl_i2c_init()` |
-| `TUYA_I2C_NUM_2` (IIC2) | Edit `CONFIG_JIELI_BOARD_IIC2_SCL_PIN` / `_SDA_PIN` in `boards/JIELI/AC792N_Develop_Board/Kconfig` and rebuild | No |
-| SPI0 / SPI1 / SPI2 | Built-in default pins in `tkl_spi.c`; call `tkl_spi_init()` directly | Yes, call `tkl_io_pinmux_config()` per pin before `tkl_spi_init()` |
-| PWM0 - PWM3 | Edit `CONFIG_JIELI_BOARD_PWM{n}_H_PIN` / `_L_PIN` in `boards/JIELI/AC792N_Develop_Board/Kconfig` (or `app_default.config`) and rebuild | No |
-| Display / Touch / Camera | Select the module in `tos.py config menu` or `.config` and rebuild (registered in `boards/JIELI/AC792N_Develop_Board/board_ex_module.c`) | No |
+Use USB for firmware downloads. PB4 / PB5 carry both logs and CLI traffic. The touch controller, CAM2 and CAM1 use IIC0, IIC1 and IIC2 respectively.
 
-## Configure pins and rebuild
+---
 
-The JieLi SDK builds the device table at compile time and loads it at startup. It does not support runtime device registration. PWM, software IIC (IIC2), display and camera pin assignments are fixed at build time.
+## Board highlights {/* #highlights */}
 
-1. Set the pin in `tos.py config menu` or `app_default.config`, or change the default in `boards/JIELI/AC792N_Develop_Board/Kconfig`. This example sets `CONFIG_JIELI_BOARD_PWM0_H_PIN` to the flat GPIO number for the PWM0 H channel.
+- [Flexible SPI routing](#spi-pins) — Assign CLK, MOSI and MISO independently on all three ports.
+- [Camera options](#camera-routing) — Use CAM1 for MIPI-CSI2 or CAM2 for DVP0.
+- [New board setup](#new-board) — Use `AC792N_Develop_Board` as the template.
 
-   ```kconfig
-   config JIELI_BOARD_PWM0_H_PIN
-       int "PWM0 (MCPWM0) H pin (flat GPIO number)"
-       range 0 127
-       default 24
-   ```
+---
 
-2. Rebuild the firmware. If you changed a board `Kconfig` default, reselect the build profile first to refresh cached pin assignments.
+## Specifications {/* #specifications */}
 
-   ```bash
-   tos.py config choice -d -c AC792N_Develop_Board.config
-   tos.py build
-   ```
-
-3. Call `tkl_<periph>_init()` in the application. The driver uses the configured pins without additional pin arguments.
-
-> `platform/JIELI/tools/jieli_build/board_config.py` converts `CONFIG_JIELI_BOARD_*` settings to `TUYA_BOARD_*` macros in `tuya_board_periph_config.h`. The build includes this header in every source file. Drivers in `platform/JIELI/tuyaos/tuyaos_adapter/src/driver/`, including `tkl_pwm.c`, read these macros at compile time.
-
-## GPIO
-
-### Mapping
-
-| Port | TKL numbers |
+| Feature | TuyaOpen board configuration |
 | --- | --- |
-| PA0-PA15 | `TUYA_GPIO_NUM_0` - `TUYA_GPIO_NUM_15` |
-| PB0-PB15 | 16 - 31 |
-| PC0-PC13 | 32 - 45 (PC14 / PC15 do not exist) |
-| PD0-PD15 | 48 - 63 |
-| PE0-PE15 | 64 - 79 |
-| PF0-PF5 | 80 - 85 (PF6-PF15 do not exist) |
-| FUSB DPA / DMA | 96 / 97 |
-| HUSB DPB / DMB | 112 / 113 |
+| Platform | JieLi WL83 |
+| Flash / SDRAM | 8 MiB / 16 MiB |
+| Wireless | Wi-Fi / BLE |
+| Display | ST7701S · 480 × 800 · MIPI-DSI |
+| Touch | CST3240 |
+| Camera | MIPI-CSI2 / DVP0 |
+| Audio | Microphone input and speaker output |
+| Peripherals | 5 × UART, 3 × SPI, 4 × IIC, 8 × PWM |
+| ADC | 10 bit · 3.3 V · 16 external channels |
+| Flashing and debug | USB / UART · 115200 8N1 |
+
+---
+
+## Pin definitions {/* #pinmux */}
+
+The tables show the TuyaOpen defaults. For **Pinmux** signals, call `tkl_io_pinmux_config()` before initialization. For **`.config`** signals, edit the build preset.
+
+### GPIO {/* #gpio */}
+
+| Pins | GPIO numbers | Board use / alternate functions |
+| --- | --- | --- |
+| PA0–PA15 | 0–15 | Touch, UART1 |
+| PB0–PB15 | 16–31 | Display reset, backlight, UART2–4 |
+| PC0–PC13 | 32–45 | Microphones, SPI0 / 1 |
+| PD0–PD15 | 48–63 | K1 / SPI2 / DVP0 |
+| PE0–PE15 | 64–79 | Camera, touch reset, amplifier mute |
+| PF0–PF5 | 80–85 | — |
+| FUSB DPA / DMA | 96 / 97 | USB |
+| HUSB DPB / DMB | 112 / 113 | USB |
 
 | Feature | Support |
 | --- | --- |
-| Input, output | Yes; output is push-pull only |
-| Pull-up / pull-down | 10 kOhm, either leg |
-| Open-drain | No (`OPRT_NOT_SUPPORTED`) |
-| Interrupt | Rising or falling edge only; one EXTI per pin, a pin without EXTI capability returns `OPRT_NOT_SUPPORTED` |
+| Numbering example | PB6 = 16 + 6 = `TUYA_GPIO_NUM_22` |
+| Input / output | 10 kΩ pull-up or pull-down, push-pull output only |
+| Interrupts | Rising or falling edge on EXTI pins only |
 
-Ports G and any number above 127 are rejected by the adapter.
+### UART {/* #uart */}
 
-### Usage
+Use **115200 8N1**. Connect board TX to adapter RX, RX to TX and GND to GND.
 
-Pass the flat GPIO number at initialization. GPIO requires no board configuration.
-
-```c
-#include "tkl_gpio.h"
-
-#define EXAMPLE_GPIO ((TUYA_GPIO_NUM_E)44) /* PC12 = 16 x 2 + 12 */
-
-void example_gpio(void)
-{
-    TUYA_GPIO_BASE_CFG_T cfg = {.mode = TUYA_GPIO_PUSH_PULL,
-                                .direct = TUYA_GPIO_OUTPUT,
-                                .level = TUYA_GPIO_LEVEL_LOW};
-
-    tkl_gpio_init(EXAMPLE_GPIO, &cfg);
-    tkl_gpio_write(EXAMPLE_GPIO, TUYA_GPIO_LEVEL_HIGH);
-}
-```
-
-## UART
-
-### Mapping
-
-WL83 has three hardware UARTs (`uart0`, `uart1`, `uart2`), while TKL exposes at most two logical ports (`TKL_UART_PORT_MAX = 2`). Port numbers starting at `TUYA_UART_NUM_2` return `OPRT_INVALID_PARM`.
-
-| SDK controller | TKL port | Pins (TX / RX) | Role & availability |
-| --- | --- | --- | --- |
-| `uart0` | `TUYA_UART_NUM_0` | **PD1 (49) / PE11 (75)** (RX is `-1` by default and under `MIPI-CSI2`) | **System log console** (`CONFIG_JIELI_BOARD_LOG_UART_PORT=0`; `HAS_SERVICE_UART=n`). `tal_cli_init()` defaults to this port, but RX is disabled so it cannot receive CLI commands. |
-| `uart1` | *(not exposed)* | **USB DPB / DMB** (vendor default) | **Not exposed to TKL**: the two TKL slots are assigned to `uart0` (log) and `uart2` (user UART), and the vendor board defaults `uart1` to USB HUSB pads, so `tkl_uart.c` does not register `uart1`. |
-| `uart2` | `TUYA_UART_NUM_1` | **PB4 (20) / PB5 (21)** (default, remappable at runtime) | **Dedicated user UART / recommended TAL CLI port** (J26 Multi Port header). |
-
-| Item | Value |
-| --- | --- |
-| Framing | 8 data bits, 1 stop bit, no parity, no flow control |
-| Baud rate | Any non-zero value |
-| Receive | Interrupt driven: the SDK RX event wakes a task that runs the TAL callback; 1 KB ring buffer |
-
-### How to change log or TAL CLI port / pins
-
-- **Change log UART pin (`uart0`, default `PD1`)**:
-  1. WL83 ignores `JIELI_BOARD_LOG_UART_TX_PIN` in Kconfig. Edit `TCFG_DEBUG_PORT` / `TCFG_UART0_TX_IO` (default `IO_PORTD_01`) directly in `platform/JIELI/chip/wl83/AC792_SDK/sdk/apps/demo/demo_hello/board/wl83/board_demo.h`.
-  2. Run `tos.py clean -f && tos.py build` so the updated header is copied into `.build/jieli-staging`.
-- **Enable and change TAL CLI port / pins**:
-  - **Switch to `TUYA_UART_NUM_1` (`uart2`, default `PB4/PB5`)**: Because `TUYA_UART_NUM_0` has no usable RX, call `tal_cli_init_with_uart(TUYA_UART_NUM_1)` in your app for interactive serial CLI.
-  - **Change `TUYA_UART_NUM_1` pins**: Call `tkl_io_pinmux_config(new_tx_pin, TUYA_UART1_TX)` and `tkl_io_pinmux_config(new_rx_pin, TUYA_UART1_RX)` (flat GPIO numbers) before `tkl_uart_init()` or `tal_cli_init_with_uart()`, or edit `s_uart2_pd` in `platform/JIELI/tuyaos/tuyaos_adapter/src/driver/tkl_uart.c`.
-
-### Usage
-
-Use `TUYA_UART_NUM_1` (SDK `uart2`) for application data and interactive TAL CLI.
-
-```c
-#include "tkl_uart.h"
-
-void example_uart1(void)
-{
-    TUYA_UART_BASE_CFG_T cfg = {.baudrate = 115200, .parity = TUYA_UART_PARITY_TYPE_NONE,
-                                .databits = TUYA_UART_DATA_LEN_8BIT,
-                                .stopbits = TUYA_UART_STOP_LEN_1BIT};
-
-    tkl_uart_init(TUYA_UART_NUM_1, &cfg);
-    tkl_uart_write(TUYA_UART_NUM_1, (uint8_t *)"hello\r\n", 7);
-}
-```
-
-To change the default pins PB4 (20) / PB5 (21) in code, configure both TX and RX before `tkl_uart_init()`:
-
-```c
-tkl_io_pinmux_config(new_tx_pin, TUYA_UART1_TX);
-tkl_io_pinmux_config(new_rx_pin, TUYA_UART1_RX);
-```
-
-## IIC
-
-### Mapping
-
-| TKL port | Implementation | Speed | Default pins | How to change pins |
+| SDK | TKL | Default TX / RX | Pin selection | Notes |
 | --- | --- | --- | --- | --- |
-| `TUYA_I2C_NUM_0` | Hardware | 100 kHz, 400 kHz, 1 MHz | PA1 (1) SCL / PA2 (2) SDA (CST3240 touch) | Remap in code via `tkl_io_pinmux_config()`, or edit board `Kconfig` and rebuild |
-| `TUYA_I2C_NUM_1` | Hardware | 100 kHz, 400 kHz, 1 MHz | PE8 (72) SCL / PE7 (71) SDA (CAM2 DVP0) | Remap in code via `tkl_io_pinmux_config()`, or edit board `Kconfig` and rebuild |
-| `TUYA_I2C_NUM_2` | Software, bit-banged | Fixed timing, the requested speed is ignored | PE14 (78) SCL / PE13 (77) SDA (CAM1 MIPI-CSI2) | Cannot change in code; edit `CONFIG_JIELI_BOARD_IIC2_SCL_PIN` / `_SDA_PIN` in `boards/JIELI/AC792N_Develop_Board/Kconfig` and rebuild |
+| uart0 | `TUYA_UART_NUM_0` | Unset | Pinmux · Any free pins | Set TX and RX |
+| uart1 | `TUYA_UART_NUM_1` | PA4 / PA5 | Pinmux · Any free pins | Defaults in `.config` |
+| uart2 | `TUYA_UART_NUM_2` | PB4 / PB5 | `.config` | Logs / CLI |
+| uart3 | `TUYA_UART_NUM_3` | PB2 / PB3 | Pinmux · Any free pins | Shared with SPI1 and PWM examples |
+| uart4 | `TUYA_UART_NUM_4` | PB6 / PB7 | Pinmux · Any free pins | PB6 shared with SPI1 example |
 
-All ports support master mode with 7-bit addresses only. They do not support 3.4 MHz, slave mode or register-address ioctls. Hardware IIC can override the board defaults through the pin crossbar. Software IIC uses the build-time pin settings.
+**Log and CLI settings**　Logs and CLI share UART2 by default.
 
-### Usage
-
-1. Set the pins in the board Kconfig (`JIELI_BOARD_IIC{0,1,2}_{SCL,SDA}_PIN`) if the defaults do not match your wiring.
-2. [Rebuild the firmware](#configure-pins-and-rebuild).
-3. For hardware IIC, you can instead remap the pins before the first call to `tkl_i2c_init()` without changing the board configuration.
-
-   ```c
-   #include "tkl_pinmux.h"
-
-   tkl_io_pinmux_config(4, TUYA_IIC0_SCL);  /* PA4 */
-   tkl_io_pinmux_config(5, TUYA_IIC0_SDA);  /* PA5 */
-   ```
-
-4. Software `IIC2` (`TUYA_I2C_NUM_2`) does not support `tkl_io_pinmux_config()`. Set `CONFIG_JIELI_BOARD_IIC2_SCL_PIN` / `_SDA_PIN` in `boards/JIELI/AC792N_Develop_Board/Kconfig` or `app_default.config` and rebuild.
-
-Hardware and software IIC use the same initialization and transfer functions.
-
-```c
-#include "tkl_i2c.h"
-
-#define EXAMPLE_I2C_ADDR 0x44 /* SHT3x, ADDR pin to GND */
-
-void example_i2c(void)
-{
-    TUYA_IIC_BASE_CFG_T cfg = {.role = TUYA_IIC_MODE_MASTER,
-                               .speed = TUYA_IIC_BUS_SPEED_100K,
-                               .addr_width = TUYA_IIC_ADDRESS_7BIT};
-    uint8_t cmd[2] = {0xE0, 0x00}; /* SHT3x FETCH_DATA */
-    uint8_t rx[6] = {0};
-
-    tkl_i2c_init(TUYA_I2C_NUM_0, &cfg);
-    tkl_i2c_master_send(TUYA_I2C_NUM_0, EXAMPLE_I2C_ADDR, cmd, sizeof(cmd), FALSE);
-    tkl_i2c_master_receive(TUYA_I2C_NUM_0, EXAMPLE_I2C_ADDR, rx, sizeof(rx), FALSE);
-}
+```ini
+CONFIG_TUYA_UART_CLI_PORT=2
+CONFIG_JIELI_BOARD_LOG_UART_PORT=2
+CONFIG_JIELI_BOARD_LOG_UART_TX_PIN="IO_PORTB_04"
+CONFIG_JIELI_BOARD_LOG_UART_RX_PIN="IO_PORTB_05"
+CONFIG_JIELI_UART_LOG_BAUDRATE=115200
 ```
 
-## ADC
+Set `CONFIG_TUYA_UART_CLI_PORT` in the active `.config`. A shared port uses the log pins at 115200 baud. For separate ports, choose distinct pins using the settings below.
 
-### Mapping
-
-ADC0 uses a 10-bit converter with a 3300 mV reference. Scan and continuous sampling support up to 8 channels per request.
-
-| Channel | Pin | SDK enum |
+| CLI | Default TX / RX | Separate CLI pin settings |
 | --- | --- | --- |
-| 0 | PD0 (48) | `ADC_IO_CH_PD00` |
-| 1 | PD1 (49) | `ADC_IO_CH_PD01` |
-| 2 | PD6 (54) | `ADC_IO_CH_PD06` |
-| 3 | PD7 (55) | `ADC_IO_CH_PD07` |
-| 4 | PD8 (56) | `ADC_IO_CH_PD08` |
-| 5 | PD9 (57) | `ADC_IO_CH_PD09` |
-| 6 | PD10 (58) | `ADC_IO_CH_PD10` |
-| 7 | PE4 (68) | `ADC_IO_CH_PE04` |
-| 8 | PE5 (69) | `ADC_IO_CH_PE05` |
-| 9 | PE6 (70) | `ADC_IO_CH_PE06` |
-| 10 | PE7 (71) | `ADC_IO_CH_PE07` |
-| 11 | PE8 (72) | `ADC_IO_CH_PE08` |
-| 12 | PE9 (73) | `ADC_IO_CH_PE09` |
-| 13 | PC13 (45) | `ADC_IO_CH_PC13` |
-| 14 | FUSB DPA (96) | `ADC_IO_CH_DP` |
-| 15 | HUSB DPB (112) | `ADC_IO_CH_DM` |
+| 0 | PA6 / PA7 | `CONFIG_JIELI_BOARD_CLI_TX_PIN=6` / `CONFIG_JIELI_BOARD_CLI_RX_PIN=7` |
+| 1 | PA4 / PA5 | `CONFIG_JIELI_BOARD_UART1_TX_PIN=4` / `CONFIG_JIELI_BOARD_UART1_RX_PIN=5` |
+| 2 | PB4 / PB5 | `CONFIG_JIELI_BOARD_UART2_TX_PIN=20` / `CONFIG_JIELI_BOARD_UART2_RX_PIN=21` |
+| 3 | PB2 / PB3 | `CONFIG_JIELI_BOARD_CLI_TX_PIN=18` / `CONFIG_JIELI_BOARD_CLI_RX_PIN=19` |
+| 4 | PB6 / PB7 | `CONFIG_JIELI_BOARD_CLI_TX_PIN=22` / `CONFIG_JIELI_BOARD_CLI_RX_PIN=23` |
 
-ADC0 does not support single-shot sampling. `ch_nums` must equal the number of set bits in `ch_list`.
+To keep logs on UART2 and move the CLI to PB2 / PB3, set `CONFIG_TUYA_UART_CLI_PORT=3`.
 
-### Usage
-
-Configure the pin as an ADC input before the first read.
+**UART3 pinmux**　Set TX / RX to PA6 / PA7 before initialization. The IIC example uses the same pins. For UART4 use `TUYA_UART4_TX` and `TUYA_UART4_RX`. The log and CLI ports cannot be remapped at runtime.
 
 ```c
-#include "tkl_adc.h"
-#include "tkl_pinmux.h"
-
-#define EXAMPLE_ADC_PIN ((TUYA_PIN_NAME_E)68) /* PE4 = 16 x 4 + 4 */
-
-void example_adc(void)
-{
-    TUYA_ADC_BASE_CFG_T cfg = {.ch_list.data = 1u << 7, /* channel 7 = PE4 */
-                               .ch_nums = 1, .width = 10,
-                               .type = TUYA_ADC_EXTERNAL_SAMPLE_VOL,
-                               .mode = TUYA_ADC_CONTINUOUS, .conv_cnt = 1};
-    int32_t mv = 0;
-
-    tkl_io_pinmux_config(EXAMPLE_ADC_PIN, TUYA_ADC0);
-    tkl_adc_init(TUYA_ADC_NUM_0, &cfg);
-    tkl_adc_read_voltage(TUYA_ADC_NUM_0, &mv, 1);
-}
+tkl_io_pinmux_config(6, TUYA_UART3_TX);
+tkl_io_pinmux_config(7, TUYA_UART3_RX);
 ```
 
-## SPI
+### SPI wiring and pin selection {/* #spi-pins */}
 
-### Mapping
+<a id="spi"></a>
 
-| Controller | CLK | DO (MOSI) | DI (MISO) |
+Assign CLK, MOSI and MISO to three distinct free GPIOs on any SPI port. Use another GPIO for CS. The example port is `CONFIG_EXAMPLE_SPI_PORT`.
+
+| Port | CLK | MOSI (DO) | MISO (DI) | Pin selection | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `TUYA_SPI_NUM_0` | PC3 (35) | PC4 (36) | PC5 (37) | Pinmux · Any free pins | Example port 0 |
+| `TUYA_SPI_NUM_1` | PC0 (32) | PC1 (33) | PC2 (34) | Pinmux · Any free pins | Example port 1 |
+| `TUYA_SPI_NUM_2` | PD2 (50) | PD3 (51) | PD4 (52) | Pinmux · Any free pins | Example port 2 |
+
+**Move SPI1 to PB2 / PB3 / PB6** using either method.
+
+At runtime, set pins before `tkl_spi_init()`. Call `tkl_spi_deinit()` first if the port is open.
+
+```c
+tkl_io_pinmux_config(18, TUYA_SPI1_CLK);  /* PB2 */
+tkl_io_pinmux_config(19, TUYA_SPI1_MOSI); /* PB3 */
+tkl_io_pinmux_config(22, TUYA_SPI1_MISO); /* PB6 */
+```
+
+For fixed wiring, use the preset. Replace `SPI1` with `SPI0` or `SPI2` for other ports.
+
+```ini
+CONFIG_ENABLE_SPI=y
+CONFIG_JIELI_BOARD_SPI1_CLK_PIN=18
+CONFIG_JIELI_BOARD_SPI1_DO_PIN=19
+CONFIG_JIELI_BOARD_SPI1_DI_PIN=22
+```
+
+### IIC {/* #iic */}
+
+| TKL | Type | Default SCL / SDA | Pin selection | Notes |
+| --- | --- | --- | --- | --- |
+| `TUYA_I2C_NUM_0` | HW | PA1 / PA2 | Pinmux · Any free pins | CST3240 |
+| `TUYA_I2C_NUM_1` | HW | PE8 / PE7 | Pinmux · Any free pins | CAM2 · DVP0 |
+| `TUYA_I2C_NUM_2` | HW | PE14 / PE13 | Pinmux · Any free pins | CAM1 · MIPI-CSI2 |
+| `TUYA_I2C_NUM_3` | SW | Off by default | `.config` · Any free pins | Preset only |
+
+IIC0–2 accept two distinct free GPIOs. To move IIC1 to PA6 / PA7, call these before `tkl_i2c_init()`.
+
+```c
+tkl_io_pinmux_config(6, TUYA_IIC1_SCL);
+tkl_io_pinmux_config(7, TUYA_IIC1_SDA);
+```
+
+To use software IIC3 on these pins, omit the IIC1 mapping above and use this preset.
+
+```ini
+CONFIG_ENABLE_JIELI_IIC3=y
+CONFIG_JIELI_BOARD_IIC3_SCL_PIN=6
+CONFIG_JIELI_BOARD_IIC3_SDA_PIN=7
+```
+
+### ADC and K1 {/* #adc */}
+
+K1 pressed range is **PD0 / ADC0 CH0 (0–96)**. The 10-bit ADC uses a 3.3 V reference and accepts up to 8 channels per request.
+
+**Each channel has a fixed pin.** Select the channel that matches your wiring.
+
+| Channel | Pin | GPIO | SDK | Notes |
+| --- | --- | --- | --- | --- |
+| 0 | PD0 | 48 | `ADC_IO_CH_PD00` | K1 |
+| 1 | PD1 | 49 | `ADC_IO_CH_PD01` | — |
+| 2 | PD6 | 54 | `ADC_IO_CH_PD06` | — |
+| 3 | PD7 | 55 | `ADC_IO_CH_PD07` | — |
+| 4 | PD8 | 56 | `ADC_IO_CH_PD08` | CAM2 XCLK |
+| 5 | PD9 | 57 | `ADC_IO_CH_PD09` | CAM2 D0 |
+| 6 | PD10 | 58 | `ADC_IO_CH_PD10` | CAM2 D1 |
+| 7 | PE4 | 68 | `ADC_IO_CH_PE04` | CAM2 VSYNC |
+| 8 | PE5 | 69 | `ADC_IO_CH_PE05` | CAM2 HSYNC |
+| 9 | PE6 | 70 | `ADC_IO_CH_PE06` | CST3240 RST |
+| 10 | PE7 | 71 | `ADC_IO_CH_PE07` | CAM2 SDA |
+| 11 | PE8 | 72 | `ADC_IO_CH_PE08` | CAM2 SCL |
+| 12 | PE9 | 73 | `ADC_IO_CH_PE09` | CAM2 RST |
+| 13 | PC13 | 45 | `ADC_IO_CH_PC13` | — |
+| 14 | FUSB DPA | 96 | `ADC_IO_CH_DP` | FUSB |
+| 15 | HUSB DPB | 112 | `ADC_IO_CH_DM` | HUSB |
+
+Use `TUYA_ADC_NUM_1` for internal measurements to keep ADC0 available for K1. For `TUYA_ADC_INNER_SAMPLE_VOL`, 0, 1 and 2 select VBAT, VBG and VTEMP.
+
+### PWM and timers {/* #pwm */}
+
+| PWM | Resource | Default output (H / L) | Pin selection | Notes |
+| --- | --- | --- | --- | --- |
+| 0 | MCPWM0 | PB8 / PB9 | `.config` | Set H and L together |
+| 1 | MCPWM1 | PA8 / PA10 | `.config` | Set H and L together |
+| 2 | MCPWM2 | PB10 / PB11 | `.config` | Set H and L together |
+| 3 | MCPWM3 | PB12 / PB13 | `.config` | Set H and L together |
+| 4 | TIMER2 | Unset | Pinmux · Any free pins | Assign output first |
+| 5 | TIMER3 | Unset | Pinmux · Any free pins | Assign output first |
+| 6 | TIMER4 | Off by default | `.config` | Conflicts with Timer1 |
+| 7 | TIMER5 | Off by default | `.config` | Conflicts with Timer2 |
+
+**PWM4 / 5**　Assign an output before `tkl_pwm_init()`. This maps PWM4 to PB2.
+
+```c
+tkl_io_pinmux_config(18, TUYA_PWM4);
+```
+
+**PWM0–3 and 6–7**　Use the preset. This assigns PWM0 H / L to PB8 / PB9 and PWM6 to PB3.
+
+```ini
+CONFIG_JIELI_BOARD_PWM0_H_PIN=24
+CONFIG_JIELI_BOARD_PWM0_L_PIN=25
+CONFIG_ENABLE_JIELI_PWM6_PIN=y
+CONFIG_JIELI_BOARD_PWM6_PIN=19
+```
+
+<a id="timer"></a>
+
+Timers 0, 3, 4 and 5 share one task callback slot. Only one can run at a time. Timers 1 and 2 use TIMER4 and TIMER5 respectively with interrupt callbacks. Durations are in microseconds.
+
+### Audio {/* #audio */}
+
+Set `CONFIG_ENABLE_AUDIO=y` for recording and playback. Enable `CONFIG_ENABLE_TAL_AUDIO=y` for VAD or KWS. Microphone and amplifier settings are in the board’s `audio_config.h`.
+
+The default input is MIC2 (PC11 / PC12, bias PC10). PE15 low mutes the amplifier.
+
+---
+
+## LCD and camera modules {/* #lcd-camera */}
+
+### Display specifications and pins {/* #display */}
+
+<a id="touch"></a>
+
+| Device | Pins | Setting | Notes |
 | --- | --- | --- | --- |
-| SPI0 | PC3 (35) | PC4 (36) | PC5 (37) |
-| SPI1 | PC0 (32) | PC1 (33) | PC2 (34) |
-| SPI2 | PD2 (50) | PD3 (51) | PD4 (52) |
+| ST7701S 480 × 800 | MIPI-DSI | `CONFIG_ENABLE_DISPLAY=y` + `CONFIG_ENABLE_MIPI_DSI=y` | DSI |
+| RST | PB0 | Kconfig · `JIELI_BOARD_DISPLAY_RESET_PIN` | Board default |
+| BL | PB1 | Kconfig · `JIELI_BOARD_DISPLAY_BACKLIGHT_PIN` | Board default |
+| CST3240 | IIC0 · INT PA3 · RST PE6 | `CONFIG_ENABLE_TP=y` | PA1 SCL / PA2 SDA |
 
-| Item | Value |
-| --- | --- |
-| Mode | Master, 8-bit, mode 0 |
-| Rate | Set at init through `IOCTL_SPI_SET_BAUDRATE`; any non-zero value |
-| Bit order | MSB first; `TUYA_SPI_ORDER_LSB2MSB` is done in software |
-| Chip select | Caller-driven GPIO; no controller CS and no CS argument in TKL |
-| Pinmux | Per-pin `tkl_io_pinmux_config()` works only before that port is opened (`OPRT_COM_ERROR` afterwards) |
+Edit the board `Kconfig` defaults for display RST and BL. Touch INT and RST are set in the board’s `board_ex_module.c`.
 
-### Usage
+### Camera specifications and pins {/* #camera-routing */}
 
-WL83 supports individual SPI pin assignments. Call `tkl_io_pinmux_config()` for each pin you want to change, then call `tkl_spi_init()` to apply the settings to the SDK driver before transferring data.
+<a id="camera"></a>
 
-```c
-#include "tkl_pinmux.h"
-#include "tkl_spi.h"
-
-void example_spi_move(void)
-{
-    tkl_io_pinmux_config(19, TUYA_SPI0_CLK);   /* PB3 (19) */
-    tkl_io_pinmux_config(20, TUYA_SPI0_MOSI);  /* PB4 (20) */
-    tkl_io_pinmux_config(21, TUYA_SPI0_MISO);  /* PB5 (21) */
-
-    TUYA_SPI_BASE_CFG_T cfg = {.role = TUYA_SPI_ROLE_MASTER, .mode = TUYA_SPI_MODE0,
-                               .freq_hz = 1000000, .databits = TUYA_SPI_DATA_BIT8};
-    tkl_spi_init(TUYA_SPI_NUM_0, &cfg);
-}
-```
-
-SPI uses the default pins defined in `platform/JIELI/tuyaos/tuyaos_adapter/src/driver/tkl_spi.c` (listed above) unless you remap the pins. The driver rejects pins assigned to another SPI port and changes to an open port.
-
-## PWM
-
-### Mapping
-
-| Channel | H pin | L pin |
-| --- | --- | --- |
-| `TUYA_PWM_NUM_0` | PB8 (24) | PB9 (25) |
-| `TUYA_PWM_NUM_1` | PA8 (8) | PA10 (10) |
-| `TUYA_PWM_NUM_2` | PB10 (26) | PB11 (27) |
-| `TUYA_PWM_NUM_3` | PB12 (28) | PB13 (29) |
-
-| Item | Value |
-| --- | --- |
-| Hardware | MCPWM, one complementary H / L pair per TKL channel |
-| Duty | Counts against `cycle`; `cycle == 0` is treated as 10000 |
-| Polarity | Positive and negative |
-| Channel setup | Channel 1 is muxed when the device opens; channels 0, 2 and 3 are added at run time through `IOCTL_PWM_SET_ADD_CHANNEL` |
-| Pin change | Cannot change in code (no PWM route in `tkl_io_pinmux_config()`); edit `CONFIG_JIELI_BOARD_PWM{n}_H_PIN` / `_L_PIN` in `boards/JIELI/AC792N_Develop_Board/Kconfig` (or `app_default.config`) and rebuild |
-
-### Usage
-
-Each PWM channel requires both complementary outputs, `JIELI_BOARD_PWM{n}_H_PIN` and `_L_PIN`. Single-pin output is unsupported. Channel 0 defaults to PB8 (24) / PB9 (25).
-
-1. Set the H and L pins in the board Kconfig.
-2. [Rebuild the firmware](#configure-pins-and-rebuild). WL83 fixes PWM pins at build time.
-3. Initialize and start the PWM channel.
-
-   ```c
-   #include "tkl_pwm.h"
-
-   void example_pwm(void)
-   {
-       TUYA_PWM_BASE_CFG_T cfg = {
-           .duty = 5000, .cycle = 10000, .frequency = 1000,
-           .polarity = TUYA_PWM_POSITIVE};
-
-       tkl_pwm_init(TUYA_PWM_NUM_0, &cfg);
-       tkl_pwm_start(TUYA_PWM_NUM_0);
-       tkl_pwm_duty_set(TUYA_PWM_NUM_0, 2500); /* 25 % */
-   }
-   ```
-
-## TIMER
-
-### Mapping
-
-| TKL timer | `TUYA_TIMER_NUM_0` - `TUYA_TIMER_NUM_5` |
-| --- | --- |
-| Hardware | Shared SDK microsecond timer service, not six independent timers |
-| Concurrency | One active timer; a second start returns `OPRT_RESOURCE_NOT_READY` |
-| Callback | Runs in the SDK timer task, not an ISR |
-| Unit | Microseconds; one-shot and periodic |
-
-### Usage
-
-Timers require no pin or board configuration. Call `tkl_timer_init()`, then `tkl_timer_start()`.
-
-## Display
-
-### Mapping
-
-| Item | Value |
-| --- | --- |
-| Panel | MIPI-DSI, ST7701S, 480 x 800 |
-| Reset / backlight | PB0 (16) / PB1 (17) |
-| Enabling | Enable `CONFIG_ENABLE_DISPLAY=y` and `CONFIG_ENABLE_MIPI_DSI=y` in `tos.py config menu` or `.config` and rebuild (`boards/JIELI/AC792N_Develop_Board/board_ex_module.c` registers ST7701S automatically) |
-| PLL4 link rate | `CONFIG_JIELI_MIPI_DSI_PLL4_MHZ_OVERRIDE` (`0` derives PLL4 in MHz from `TUYA_MIPI_BASE_CFG_T.clk` in Hz; non-zero stays within 100-600 MHz) |
-
-### Usage
-
-After enabling the display options above and rebuilding, open the display through TDL.
-
-```c
-TDL_DISP_HANDLE_T disp = tdl_disp_find_dev("display");
-tdl_disp_dev_open(disp);
-```
-
-## Touch
-
-### Mapping
-
-| Item | Value |
-| --- | --- |
-| Controller | CST3240, capacitive, 480 x 800 |
-| Bus | `TUYA_I2C_NUM_0` (PA1 (1) SCL / PA2 (2) SDA via `JIELI_BOARD_IIC0_*`) |
-| INT / Reset | PA3 (3) / PE6 (70) (fixed in `boards/JIELI/AC792N_Develop_Board/board_ex_module.c`, no Kconfig symbol) |
-
-### Usage
-
-Enable `ENABLE_TP=y`. For LVGL, also enable `ENABLE_LVGL_TP=y`. `boards/JIELI/AC792N_Develop_Board/board_ex_module.c` registers the touch controller as `"display"`. The controller uses its own I2C bus, separate from both camera buses.
-
-```c
-TDL_TP_HANDLE_T tp = tdl_tp_find_dev("display");
-tdl_tp_dev_open(tp);
-```
-
-## Camera
-
-### Mapping
-
-The board has two camera connectors. In the board Kconfig, select `JIELI_AC792N_CAMERA_MIPI_CSI` (default), `JIELI_AC792N_CAMERA_DVP0` or `JIELI_AC792N_CAMERA_NONE` (both cameras disabled).
-
-| Connector | Module / Path | Transport | Board geometry default |
+| Connector | Bus | Select one | Notes |
 | --- | --- | --- | --- |
-| J47 (CAM1) | `JIELI_AC792N_CAMERA_MIPI_CSI` | MIPI-CSI2 (1 data lane) | 1280 x 720 @ 20 fps (max 1280 x 800 @ 30 fps) |
-| J49 (CAM2) | `JIELI_AC792N_CAMERA_DVP0` | DVP0 (10-bit parallel) | up to 1280 x 800 @ 30 fps |
+| CAM1 | MIPI-CSI2 · IIC2 | `CONFIG_JIELI_AC792N_CAMERA_MIPI_CSI=y` | PE10 XCLK / PE12 RST / PE11 PWDN |
+| CAM2 | DVP0 · IIC1 | `CONFIG_JIELI_AC792N_CAMERA_DVP0=y` | PD8 XCLK / PE9 RST |
+| — | — | `CONFIG_JIELI_AC792N_CAMERA_NONE=y` | Camera disabled |
 
-| Item | J47 / MIPI-CSI2 | J49 / DVP0 |
-| --- | --- | --- |
-| I2C bus | `iic2` on PE14 (78) SCL / PE13 (77) SDA (software) | `iic1` on PE8 (72) SCL / PE7 (71) SDA (hardware) |
-| Clock / Reset / PWDN | XCLK PE10 (74) / RESET PE12 (76) / PWDN PE11 (75) | XCLK PD8 (56) / RESET PE9 (73) / PWDN - |
-| Data / Sync | `CSI2_X0_LANE` clk, `CSI2_X1_LANE` d0 | PCLK PE3 (67), VSYNC PE4 (68), HSYNC PE5 (69), D0-D9 PD9 (57)-PD15 (63) & PE0 (64)-PE2 (66) |
-| Driver / Stream | `tdd_camera_mipi_csi` -> `tkl_mipi_csi` (`video0.2` / `fb5`), YUV422 + hardware JPEG dual-stream | `tdd_camera_dvp` -> `tkl_dvp` (`video0.2` / `fb5`), YUV422 + hardware JPEG dual-stream |
+CAM1 defaults to 1280 × 720 at 20 fps. ChatBot sets its video stream separately.
 
-### Usage
-
-1. Select `JIELI_AC792N_CAMERA_MIPI_CSI`, `_DVP0` or `_NONE` in `tos.py config menu` or `boards/JIELI/AC792N_Develop_Board/Kconfig` and rebuild. The build script sets the driver pins, so `boards/JIELI/AC792N_Develop_Board/board_ex_module.c` does not need to pass pin numbers.
-2. Selecting `JIELI_AC792N_CAMERA_MIPI_CSI` sets `TCFG_UART0_RX_IO` to `-1` because PE11 (75) is shared with CAM1 `PWDN`.
-3. When a camera is enabled, `boards/JIELI/AC792N_Develop_Board/board_ex_module.c` registers `"camera"`. Open the device through TDL.
-
-```c
-TDL_CAMERA_HANDLE_T cam = tdl_camera_find_dev("camera");
-tdl_camera_dev_open(cam, &cfg); /* TDL_CAMERA_CFG_T with width/height/fps/out_fmt/get_frame_cb */
+```ini
+CONFIG_COMP_AI_VIDEO_WIDTH=480
+CONFIG_COMP_AI_VIDEO_HEIGHT=720
+CONFIG_COMP_AI_VIDEO_FPS=20
 ```
 
-## Flash and memory
+---
 
-When changing SDRAM or Flash sizes in `boards/JIELI/AC792N_Develop_Board/Kconfig`, partition table impact works as follows:
+## Flash and partitions {/* #flash-layout */}
 
-| Config symbol | Affects Flash partition table? | Notes |
-| --- | --- | --- |
-| `CONFIG_JIELI_BOARD_SDRAM_MIB` (SDRAM size) | **No** | Only updates SDRAM size; no partition changes needed |
-| `CONFIG_JIELI_BOARD_FLASH_MIB` (Flash size) | **Auto-synced at build time; check base when shrinking** | Build script updates `__FLASH_SIZE__` in `isd_config_rule.c` automatically; the default TuyaOpen data span (`KV_KEY` / `KV_DATA` / `UF` / `RCD` / `USER0`, `0xD1000` bytes) starts at `0x00700000` (7 MiB) |
+### Change from 8 MiB to 4 MiB {/* #small-flash */}
 
-- **Do not edit `isd_config_rule.c` / `isd_config.ini` manually**: on every build, `platform/JIELI/tools/jieli_build/board_config.py` reads `JIELI_TUYAOPEN_BASE` and the five partition macros from `platform/JIELI/tuyaos/tuyaos_adapter/src/driver/tkl_flash.c` and updates `TUYAOPEN_ADR` / `TUYAOPEN_LEN` automatically.
-- **Increasing Flash (e.g., 8 MiB -> 16 MiB)**: the existing layout works as-is with no extra edits; extra space above the reserved span stays unused unless you move `JIELI_TUYAOPEN_BASE` higher.
-- **Shrinking Flash (e.g., 8 MiB -> 4 MiB)**: you must also lower `JIELI_TUYAOPEN_BASE` in `platform/JIELI/tuyaos/tuyaos_adapter/src/driver/tkl_flash.c` (keeping `BASE + 0xD1000` within the new Flash size and 4 KiB aligned), otherwise the build fails with a range error.
-- **Moving the data base**: changing `JIELI_TUYAOPEN_BASE` (or `KV` offsets) invalidates existing provisioning and license data at the old address, so the board must be re-authorized and re-provisioned.
+```ini
+CONFIG_JIELI_BOARD_FLASH_MIB=4
+CONFIG_JIELI_TUYAOPEN_BASE=0x300000
+```
+
+Set both values for the installed Flash. The current dual-bank ChatBot image exceeds the 2 and 4 MiB limits. Reduce the application size first.
+
+| Flash | `CONFIG_JIELI_BOARD_FLASH_MIB` | `CONFIG_JIELI_TUYAOPEN_BASE` | Dual-bank JL limit (40 KiB VM) |
+|---|---|---|---|
+| 2 MiB | `2` | `0x120000` | `0x8B000` |
+| 4 MiB | `4` | `0x300000` | `0x17B000` |
+| 8 MiB (default) | `8` | `0x700000` | `0x37B000` |
+| 16 MiB | `16` | `0xF00000` | `0x77B000` |
+
+### 8 MiB dual-bank layout {/* #partition-map */}
+
+| Partition | Use | Start | Size | Default in `.config` |
+|---|---|---|---|---|
+| VM (dual bank) | JieLi SDK settings and calibration | `0x6F6000` | 40 KiB | Immediately before KV_KEY, separate from TuyaOpen KV |
+| KV_KEY | KV key material | `0x700000` | 4 KiB | `CONFIG_JIELI_KV_KEY_SIZE=0x1000` |
+| KV_DATA | Key-value data | `0x701000` | 64 KiB | `CONFIG_JIELI_KV_DATA_SIZE=0x10000` |
+| UF | File system | `0x711000` | 512 KiB | `CONFIG_JIELI_UF_SIZE=0x80000` |
+| RCD | Record storage | `0x791000` | 192 KiB | `CONFIG_JIELI_RCD_SIZE=0x30000` |
+| USER0 | Application data | `0x7C1000` | 64 KiB | `CONFIG_JIELI_USER0_SIZE=0x10000` |
+| BTIF | JieLi Bluetooth information | `0x7D1000` | 4 KiB | Vendor assigned |
+| USER | Vendor user reserve | `0x7D2000` | 4 KiB | Vendor assigned |
+
+KV_KEY through USER0 are contiguous. Align offsets and sizes to 4 KiB. Keep `base + five sizes + 0x2000 ≤ Flash capacity`.
+
+For a 256 KiB filesystem on a 4 MiB board, set `CONFIG_JIELI_UF_SIZE=0x40000` and `CONFIG_JIELI_TUYAOPEN_BASE=0x340000` to gain 128 KiB per bank.
+
+---
+
+## USB flashing and OTA {/* #ota */}
+
+**Back up data before layout changes and flash the new layout over USB.** OTA requires matching chips, capacities, bank modes, VM and data partitions.
+
+| 8 MiB dual-bank setting | VM start | A/B boundary | Cloud OTA package |
+|---|---|---|---|
+| `CONFIG_JIELI_WL83_HID_UPGRADE=y` (default) | `0x6F6000` | `0x38B000` | 32-byte `TJL1` header |
+| `CONFIG_JIELI_WL83_HID_UPGRADE=n` (legacy 32 KiB) | `0x6F8000` | `0x38C000` | Original JL container |
+
+Keep the original setting on deployed devices. Changing layouts requires a backup and full USB provisioning. Never switch layouts over OTA.
+
+Run `tos.py flash` in the application directory. If the Windows downloader stalls at UDISK before writing starts, press RESET once. After `Flash write started`, keep USB connected and do not reset.
+
+If UBOOT remains unavailable after the downloader exits, disconnect the serial adapter, hold UPDATE and power-cycle with PWR SW. Release UPDATE after power-up. Reconnect the serial adapter after flashing.
+
+For cloud OTA use `*_UG_*` or `tuya_UG.bin` from the current Windows dual-bank packaging run. Do not upload QIO or raw `app.bin`.
+
+AC791 (WL82) and AC792N (WL83) require separate OTA packages even when they share a PID.
+
+Keep the packager’s 32-byte `TJL1` header on custom-layout UG images.
+
+---
+
+## Create a board from this development board {/* #new-board */}
+
+Run these commands in `apps/tuya_cloud/switch_demo`. The new board inherits the original peripheral settings. Check the pins and device registrations against your schematic before flashing.
+
+```sh
+tos.py new board --template JIELI/AC792N_Develop_Board --name MY_WL83
+tos.py config choice -d -c MY_WL83.config
+tos.py build
+```
+
+`boards/JIELI/MY_WL83/`
+
+| File | Settings |
+| --- | --- |
+| `Kconfig` | Flash, SDRAM, log and CLI pins |
+| `config/MY_WL83.config` | Application preset |
+| `board_com_api.c` | Register devices in `board_register_hardware()` |
+
+---
+
+## Downloads {/* #downloads */}
+
+- [AC792N V1.21 Board schematic (PDF)](https://github.com/tuya/TuyaOpen-JieLi/blob/master/chip/wl83/AC792_SDK/doc/%E7%A1%AC%E4%BB%B6%E8%B5%84%E6%96%99/%E5%8E%9F%E7%90%86%E5%9B%BE/%E5%BC%80%E5%8F%91%E6%9D%BF/AC792N%E5%BC%80%E5%8F%91%E6%9D%BF%E5%8E%9F%E7%90%86%E5%9B%BE%E4%BD%8D%E5%8F%B7%E5%9B%BE/AC792N%20Develop%20V1.21%20%E5%8E%9F%E7%90%86%E5%9B%BE.pdf)
+- [AC792N V1.21 Component placement (PDF)](https://github.com/tuya/TuyaOpen-JieLi/blob/master/chip/wl83/AC792_SDK/doc/%E7%A1%AC%E4%BB%B6%E8%B5%84%E6%96%99/%E5%8E%9F%E7%90%86%E5%9B%BE/%E5%BC%80%E5%8F%91%E6%9D%BF/AC792N%E5%BC%80%E5%8F%91%E6%9D%BF%E5%8E%9F%E7%90%86%E5%9B%BE%E4%BD%8D%E5%8F%B7%E5%9B%BE/AC792N%20Develop%20V1.21%20%E4%BD%8D%E5%8F%B7%E5%9B%BE.pdf)
+
+---
+
+## Related documentation and demos {/* #examples */}
+
+- [Set up the development environment](/docs/quick-start/enviroment-setup)
+- [ChatBot demo](/docs/cloud/device-ai/demo-your-chat-bot)
+- [Wi-Fi, Bluetooth and peripheral examples](/docs/examples/demo-generic-examples)
+- [AC791 development board](./ac79-devkitboard-peripheral-guide.md)
