@@ -4,10 +4,118 @@
         <title>TuyaOpen Blog</title>
         <link>https://tuyaopen.ai/zh/blog</link>
         <description>TuyaOpen Blog</description>
-        <lastBuildDate>Fri, 19 Dec 2025 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>zh</language>
+        <item>
+            <title><![CDATA[工位外挂局·AI桌面伙伴开发挑战赛]]></title>
+            <link>https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge</link>
+            <guid>https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge</guid>
+            <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[用 TuyaOpen 和 T5AI 硬件做一个工作效率搭子或社交休闲搭子。报名截至 2027 年 1 月 12 日，作品提交截至 1 月 17 日 24:00。]]></description>
+            <content:encoded><![CDATA[<p>下一场会议快开始了，桌上的小屏亮起倒计时。专注写了 25 分钟代码，番茄钟就给你的赛博鱼投一份饲料。吃饱了，它还能游到隔壁工位串门。涂鸦智能邀请你参加「工位外挂局」，用 <strong>TuyaOpen</strong> 做一台自己的 AI 桌面伙伴。<a href="https://ckoba4rn.jsjform.com/f/mUY4Zs" target="_blank" rel="noopener noreferrer" class="">立即报名</a>，报名截至 <strong>2027 年 1 月 12 日</strong>。</p>
+<!-- -->
+<p align="center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/tuya-tuyaopen.webp" alt="涂鸦智能与 TuyaOpen" width="250" style="background:white;padding:8px"></p>
+<img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/deskbuddy.jpg" alt="办公桌上的圆屏 AI 桌面伙伴" width="1536" height="1024" style="height:auto">
+<p><strong>TuyaOpen · 工作 Agent · 双赛道</strong>　<a href="https://tuyaopen.ai/zh/assets/files/poster-6737902cba40bb7eb32fd874c876722e.png" target="_blank" class="">查看完整活动海报</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="给你的工位开个外挂">给你的工位，开个外挂<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E7%BB%99%E4%BD%A0%E7%9A%84%E5%B7%A5%E4%BD%8D%E5%BC%80%E4%B8%AA%E5%A4%96%E6%8C%82" class="hash-link" aria-label="给你的工位，开个外挂的直接链接" title="给你的工位，开个外挂的直接链接" translate="no">​</a></h2>
+<p>日程散落在日历里，待办藏在消息列表中，会议提醒又总在打断专注。要是桌上有个看得见、摸得着的伙伴，你希望它什么时候提醒你，什么时候安静地陪着你？</p>
+<p>这次挑战赛面向全球开发者。用 TuyaOpen 开源框架和指定硬件，结合工作 Agent 的日程、消息、文档、提醒等能力，做一款 DeskBuddy 桌面 AI 产品。借助涂鸦 T5AI 系列固件，你还可以把语音识别、视觉处理等多模态 AI 能力用到桌面设备上。</p>
+<p>报名时任选一条主赛道。两种玩法可以结合，作品按主要玩法归类。</p>
+<ul>
+<li class=""><strong>工作效率搭子</strong>将桌面硬件接入工作流。让圆屏显示当天日程，让桌宠跟着待办清单一起成长，或用一盏灯告诉同事你正在专注。</li>
+<li class=""><strong>社交休闲搭子</strong>让工位上的小设备有自己的生活。养一缸赛博鱼，和同事互赠鱼苗，或把相邻工位的屏幕连成一座农场。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="活动时间">活动时间<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E6%B4%BB%E5%8A%A8%E6%97%B6%E9%97%B4" class="hash-link" aria-label="活动时间的直接链接" title="活动时间的直接链接" translate="no">​</a></h2>
+<p>赛程共 6 周，两条赛道同步进行。</p>
+<table><thead><tr><th>阶段</th><th>时间</th><th>安排</th></tr></thead><tbody><tr><td>报名与准备</td><td>即日起至 2027 年 1 月 12 日</td><td>选择赛道，加入交流群，领取开发资料</td></tr><tr><td>创作与提交</td><td>2026 年 12 月 28 日至 2027 年 1 月 17 日</td><td><strong>1 月 17 日 24:00 前</strong>提交作品</td></tr><tr><td>评审、公示与颁奖</td><td>2027 年 1 月 18 日至 24 日</td><td>公示获奖名单，春节前完成线上颁奖</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="如何参加">如何参加<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E5%A6%82%E4%BD%95%E5%8F%82%E5%8A%A0" class="hash-link" aria-label="如何参加的直接链接" title="如何参加的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="报名并加入交流群">报名并加入交流群<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E6%8A%A5%E5%90%8D%E5%B9%B6%E5%8A%A0%E5%85%A5%E4%BA%A4%E6%B5%81%E7%BE%A4" class="hash-link" aria-label="报名并加入交流群的直接链接" title="报名并加入交流群的直接链接" translate="no">​</a></h3>
+<p><a href="https://ckoba4rn.jsjform.com/f/mUY4Zs" target="_blank" rel="noopener noreferrer" class="">填写报名表</a>，选择主赛道，再<a href="https://qr61.cn/o2AS7Y/q0wwVep" target="_blank" rel="noopener noreferrer" class="">加入赛事交流群</a>获取开发资料、平台接入指引和技术支持。也可以扫描下方二维码。</p>
+<table><thead><tr><th style="text-align:center">扫码报名</th><th style="text-align:center">扫码加入交流群</th></tr></thead><tbody><tr><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/registration.png" alt="挑战赛报名表二维码" width="200"></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/group.png" alt="赛事交流群二维码" width="200"></td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="选购指定硬件">选购指定硬件<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E9%80%89%E8%B4%AD%E6%8C%87%E5%AE%9A%E7%A1%AC%E4%BB%B6" class="hash-link" aria-label="选购指定硬件的直接链接" title="选购指定硬件的直接链接" translate="no">​</a></h3>
+<p>报名成功后，按需从下方官方店铺购买指定硬件。<strong>提交作品后</strong>，联系工作人员登记申领硬件购买费用补贴。补贴最高 <strong>200 元</strong>，比赛结束后统一以购物卡形式发放。</p>
+<p>点击硬件名称即可打开淘宝商品页。手机用户也可以保存商品图，用淘宝扫码打开。</p>
+<table><thead><tr><th>指定硬件</th><th style="text-align:center">淘宝商品图及购买码</th></tr></thead><tbody><tr><td><a href="https://e.tb.cn/h.juAv0yj8617n0do?tk=lTH36PP68se" target="_blank" rel="noopener noreferrer" class="">涂鸦智能 T5AI-Board 大开发板</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/t5ai-board.webp" alt="T5AI-Board 商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr><tr><td><a href="https://e.tb.cn/h.jsowTJPe3PoQkKe?tk=oAGi6PPNEaG" target="_blank" rel="noopener noreferrer" class="">涂鸦智能 T5AI-Core 核心板</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/t5ai-core.webp" alt="T5AI-Core 商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr><tr><td><a href="https://e.tb.cn/h.jG53vT5XhLJNsQc?tk=4xyO6PPICBu" target="_blank" rel="noopener noreferrer" class="">微雪 T5-E1 1.75 英寸 AMOLED 圆屏开发板</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/waveshare.webp" alt="微雪圆屏开发板商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr><tr><td><a href="https://e.tb.cn/h.jFaqspuF6YhMQZj?tk=FmgE6Plf1G0" target="_blank" rel="noopener noreferrer" class="">星火 2.8 英寸屏开发板</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/nicemcu.webp" alt="星火开发板商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr><tr><td><a href="https://e.tb.cn/h.jHF1CyTBP2okoic?tk=MlH06Pl9vAW" target="_blank" rel="noopener noreferrer" class="">极趣 NOTE4 墨水屏开发板</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/note4.webp" alt="极趣墨水屏开发板商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr><tr><td><a href="https://e.tb.cn/h.jG5zKnlqvaDGFzs?tk=WLxX6PlPVtD" target="_blank" rel="noopener noreferrer" class="">涂鸦智能 T5AI 像素屏开发板</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/pixel.webp" alt="T5AI 像素屏开发板商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr><tr><td><a href="https://e.tb.cn/h.jFazoymkw06CWpD?tk=qeg26PllqEo" target="_blank" rel="noopener noreferrer" class="">涂鸦智能 T5 模组</a></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/t5-module.webp" alt="涂鸦 T5 模组商品图及购买码" width="132" height="205" style="height:auto" loading="lazy"></td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="获取技术支持">获取技术支持<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E8%8E%B7%E5%8F%96%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81" class="hash-link" aria-label="获取技术支持的直接链接" title="获取技术支持的直接链接" translate="no">​</a></h3>
+<p>赛事期间可免费使用 TuyaOpen 和涂鸦云端服务，完成设备接入、云端管理和数据服务调用。官方提供开发文档、T5AI 固件和示例工程，涂鸦技术专家与布道师会在交流群里在线答疑。</p>
+<img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/workbench.webp" alt="开发者在工作台上调试硬件" width="1536" height="1024" style="height:auto" loading="lazy">
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="荣誉与奖励">荣誉与奖励<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E8%8D%A3%E8%AA%89%E4%B8%8E%E5%A5%96%E5%8A%B1" class="hash-link" aria-label="荣誉与奖励的直接链接" title="荣誉与奖励的直接链接" translate="no">​</a></h2>
+<p>奖池总额 <strong>5,900 元</strong>。每位获奖者均可获得相应金额的购物卡和官方荣誉证书。</p>
+<table><thead><tr><th>奖项</th><th>名额</th><th style="text-align:right">每人购物卡金额</th></tr></thead><tbody><tr><td>一等奖</td><td>1 名</td><td style="text-align:right">1,000 元</td></tr><tr><td>二等奖</td><td>2 名</td><td style="text-align:right">800 元</td></tr><tr><td>三等奖</td><td>3 名</td><td style="text-align:right">500 元</td></tr><tr><td>人气宣传奖</td><td>3 名</td><td style="text-align:right">100 元</td></tr><tr><td>T5 模组硬件设计奖</td><td>视作品质量而定</td><td style="text-align:right">500 元</td></tr></tbody></table>
+<ul>
+<li class=""><strong>T5 模组硬件设计奖</strong>面向使用涂鸦 T5 模组完成 PCBA 设计的作品。</li>
+<li class=""><strong>人气宣传奖</strong>按作品文档或视频在开源社区、小红书、B 站、CSDN 等平台获得的点赞数评定。</li>
+</ul>
+<blockquote>
+<p>带上项目创意报名，即可获赠价值 198 元的千问办公企业标准版月度会员。会员有效期为 2026 年 12 月 28 日至 2027 年 1 月 28 日。限量 200 个，先到先得。</p>
+</blockquote>
+<p>所有获奖者都将获得官方宣传支持，并有机会与硬件厂商和渠道伙伴合作。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="作品要求与提交方式">作品要求与提交方式<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E4%BD%9C%E5%93%81%E8%A6%81%E6%B1%82%E4%B8%8E%E6%8F%90%E4%BA%A4%E6%96%B9%E5%BC%8F" class="hash-link" aria-label="作品要求与提交方式的直接链接" title="作品要求与提交方式的直接链接" translate="no">​</a></h2>
+<p>使用上方列出的官方指定开发板及模组，基于 TuyaOpen 开源框架开发 AI 硬件，并成功连接和调用涂鸦平台相关服务。作品应具备完整功能和创新的应用场景。</p>
+<p>请在 <strong>2027 年 1 月 17 日 24:00 前</strong>将作品发送至 <a href="mailto:TuyaDeveloperTeam@tuya.com" target="_blank" rel="noopener noreferrer" class="">TuyaDeveloperTeam@tuya.com</a>，按 <strong>「赛道 + 开发者名称 + 作品名称」</strong> 命名。</p>
+<ul>
+<li class=""><strong>作品介绍文档</strong>和<strong>演示视频</strong>为必交材料。</li>
+<li class=""><strong>源代码</strong>为可选加分项。建议将代码托管在 GitHub 或 Gitee 等开源社区，并在文档中附上仓库链接。也可以向 <a href="https://github.com/tuya/TuyaOpen-Community-Projects" target="_blank" rel="noopener noreferrer" class="">TuyaOpen 社区项目库</a>提交项目。</li>
+<li class="">在 AtomGit、小红书、B 站、CSDN 等平台发布作品教程或演示视频后，请附上发布链接。</li>
+</ul>
+<p>整理作品时，可以参考<a href="https://oshwhub.com/tuyaopen/graffiti-t5pocket-pocket-machine" target="_blank" rel="noopener noreferrer" class="">《TuyaOpen 多模态 AI 口袋机》</a>的项目展示格式，以及<a href="https://xujiwei.com/blog/2024/05/diy-esp32s3-retro-go-game-console/" target="_blank" rel="noopener noreferrer" class="">用 ESP32-S3 制作开源游戏机的教程</a>的文档写法。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="评审标准">评审标准<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E8%AF%84%E5%AE%A1%E6%A0%87%E5%87%86" class="hash-link" aria-label="评审标准的直接链接" title="评审标准的直接链接" translate="no">​</a></h3>
+<table><thead><tr><th>维度</th><th style="text-align:right">权重</th><th>评审要点</th></tr></thead><tbody><tr><td>创新性</td><td style="text-align:right">30%</td><td>应用场景和玩法是否新颖</td></tr><tr><td>技术深度</td><td style="text-align:right">30%</td><td>涂鸦平台能力的运用深度、广度及代码质量</td></tr><tr><td>完成度与实用性</td><td style="text-align:right">25%</td><td>功能是否完整、运行是否稳定、是否具备实际应用价值</td></tr><tr><td>商业化想法</td><td style="text-align:right">15%</td><td>是否有可落地、可量产的商业化思路</td></tr></tbody></table>
+<img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/tank-link.webp" alt="两台桌面鱼缸之间的小鱼互访示意" width="1536" height="1024" style="height:auto" loading="lazy">
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="常见问题">常见问题<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98" class="hash-link" aria-label="常见问题的直接链接" title="常见问题的直接链接" translate="no">​</a></h2>
+<p><strong>第一次接触硬件开发，可以参加吗？</strong></p>
+<p>可以。你可以从 TuyaOpen 上手教程、T5AI 固件和示例工程开始，遇到问题随时到赛事交流群提问。</p>
+<p><strong>一件作品可以兼顾两个赛道吗？</strong></p>
+<p>可以。报名时选一条主赛道，评审按主要玩法归类。例如，「专注喂鱼」番茄钟既能计时也能养鱼，跨赛道玩法不会被扣分。</p>
+<p><strong>做工位串门一定要有两台设备吗？</strong></p>
+<p>用两台设备更直观。你也可以在单台设备上模拟串门，或者先用一台设备完成养成玩法。</p>
+<p><strong>作品的知识产权归谁？</strong></p>
+<p>开发者保留作品的知识产权。主办方有权将参赛作品用于宣传、展示和案例分享。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="创意方向速查">创意方向速查<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E5%88%9B%E6%84%8F%E6%96%B9%E5%90%91%E9%80%9F%E6%9F%A5" class="hash-link" aria-label="创意方向速查的直接链接" title="创意方向速查的直接链接" translate="no">​</a></h2>
+<p>圆屏、方屏、带轮子或机械臂的设备都可以。以下创意可以单独做成作品，也可以自由组合。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="赛道一--工作效率搭子">赛道一 · 工作效率搭子<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E8%B5%9B%E9%81%93%E4%B8%80--%E5%B7%A5%E4%BD%9C%E6%95%88%E7%8E%87%E6%90%AD%E5%AD%90" class="hash-link" aria-label="赛道一 · 工作效率搭子的直接链接" title="赛道一 · 工作效率搭子的直接链接" translate="no">​</a></h3>
+<p align="center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/robot.webp" alt="工位上亮着蓝色眼睛的桌面机器人" width="280" height="373" style="height:auto" loading="lazy"></p>
+<ul>
+<li class=""><strong>日程提醒搭子</strong>在圆屏上常驻当天日程，会议将近时用灯光和语音提醒，日程有变就自动更新。</li>
+<li class=""><strong>会议小助手</strong>在会前倒计时，会中提示麦克风状态，会后把结论和待办同步到清单。</li>
+<li class=""><strong>待办桌宠</strong>跟着清单一起成长。每勾掉一项，就点亮一格进度或播放一段庆祝动画。</li>
+<li class=""><strong>专注陪伴舱</strong>一键开启番茄钟，同步切换到勿扰模式，让周围的同事也能看到你的专注状态。</li>
+<li class=""><strong>消息管家</strong>收到重要联系人的消息时立即亮灯，把普通消息攒到下班后一起提醒。</li>
+<li class=""><strong>情绪搭子</strong>发现你久坐或连续加班时，讲个冷笑话，或提醒你起来伸个懒腰。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="赛道二--社交休闲搭子">赛道二 · 社交休闲搭子<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E8%B5%9B%E9%81%93%E4%BA%8C--%E7%A4%BE%E4%BA%A4%E4%BC%91%E9%97%B2%E6%90%AD%E5%AD%90" class="hash-link" aria-label="赛道二 · 社交休闲搭子的直接链接" title="赛道二 · 社交休闲搭子的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>赛博鱼缸</strong>用 T5AI 固件做一缸电子鱼，可以喂食、换水、解锁新鱼苗。</li>
+<li class=""><strong>工位串门</strong>让相邻的两台设备通过低功耗蓝牙（BLE）互相发现，打开通道后，鱼就能游进隔壁的鱼缸。</li>
+<li class=""><strong>农场或牧场</strong>把屏幕变成一块菜地或牧场，去邻居家摘棵菜，顺手帮忙浇水。</li>
+<li class=""><strong>双人协作</strong>在设备靠近后解锁共同任务，互换鱼苗、装饰或饲料，合力获得限定道具。</li>
+<li class=""><strong>工位互访榜</strong>记录串门次数、收菜成果和养成时长，看看哪条鱼最爱出门。</li>
+<li class=""><strong>「专注喂鱼」番茄钟</strong>听到「我要专注写代码 25 分钟」后，让水色变深，播放雨声和水下白噪音。倒计时结束就奖励一包「沙币」，用来解锁新鱼苗。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="作品案例--t5ai-赛博鱼缸">作品案例 · T5AI 赛博鱼缸<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E4%BD%9C%E5%93%81%E6%A1%88%E4%BE%8B--t5ai-%E8%B5%9B%E5%8D%9A%E9%B1%BC%E7%BC%B8" class="hash-link" aria-label="作品案例 · T5AI 赛博鱼缸的直接链接" title="作品案例 · T5AI 赛博鱼缸的直接链接" translate="no">​</a></h2>
+<p align="center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/pocket-tank.webp" alt="微雪 T5AI 圆屏开发板上的 Pocket Tank 动态演示" width="360" height="360" style="height:auto" loading="lazy"></p>
+<p>赛博鱼缸是开源项目 Pocket Tank 在 T5AI 上的移植版。轻点水面投喂，点一下鱼就能查看它的饥饿程度、精力和健康状态。胆大的饿鱼会直奔食物，刚吃饱的鱼可能只回头看一眼，继续在水草边闲逛。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="小鱼怎么决定下一步做什么">小鱼怎么决定下一步做什么？<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E5%B0%8F%E9%B1%BC%E6%80%8E%E4%B9%88%E5%86%B3%E5%AE%9A%E4%B8%8B%E4%B8%80%E6%AD%A5%E5%81%9A%E4%BB%80%E4%B9%88" class="hash-link" aria-label="小鱼怎么决定下一步做什么？的直接链接" title="小鱼怎么决定下一步做什么？的直接链接" translate="no">​</a></h3>
+<p>一个 <strong>7.6 MB 的本地模型</strong>根据每条鱼的状态、性格和周围环境决定下一步行为，程序负责逐帧计算游动和渲染画面。模型和存档都保存在 microSD 卡上。开机时，设备将模型读入扩展内存并在后台运行，断网也能养鱼，重新开机可以继续之前的进度。</p>
+<p>在设置中打开 <strong>TANK LINK</strong>，最多 6 台设备可以通过 BLE 组网，无需配置 Wi-Fi。鱼可以到邻缸串门，你还能和同事互赠鱼和沙币。</p>
+<table><thead><tr><th style="text-align:center">刚开缸</th><th style="text-align:center">养成后</th></tr></thead><tbody><tr><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/first-tank.png" alt="两条小鱼苗游在水草和气泡之间" width="320" height="263" style="height:auto" loading="lazy"></td><td style="text-align:center"><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/full-tank.png" alt="五条鱼与珊瑚、海马、城堡和火山组成的鱼缸" width="320" height="263" style="height:auto" loading="lazy"></td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="在-t5ai-开发板上运行">在 T5AI 开发板上运行<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E5%9C%A8-t5ai-%E5%BC%80%E5%8F%91%E6%9D%BF%E4%B8%8A%E8%BF%90%E8%A1%8C" class="hash-link" aria-label="在 T5AI 开发板上运行的直接链接" title="在 T5AI 开发板上运行的直接链接" translate="no">​</a></h3>
+<p>开发者基于 TuyaOpen SDK，使用 TuyaOpen IDE 花了一天完成移植。项目已适配涂鸦 T5AI-Board（3.5 英寸屏）、微雪 Waveshare T5-E1-Touch-AMOLED-1.75（1.75 英寸 AMOLED 圆屏）、NiceMCU T5AI（2.8 英寸 IPS 屏）和 ATK T5AI Mini Board（7 英寸 RGB 屏）。</p>
+<figure><img src="https://tuyaopen.ai/img/blog-images/ai-deskbuddy-challenge/demo.webp" alt="赛博鱼缸演示视频截图，左侧为 T5AI-Board，右侧为微雪圆屏开发板" width="1822" height="1022" style="height:auto" loading="lazy"><figcaption class="text--center text--italic">赛博鱼缸演示视频截图，左侧为 T5AI-Board，右侧为微雪圆屏开发板</figcaption></figure>
+<p>想亲手开缸，可以从 <a href="https://github.com/shiliu-yang/tuyaopen-pocket-tank" target="_blank" rel="noopener noreferrer" class="">T5AI 移植源码</a>和 <a href="https://github.com/mediacutlet/pocket-tank" target="_blank" rel="noopener noreferrer" class="">Pocket Tank 原项目</a>开始。准备好以下设备和工具。</p>
+<ul>
+<li class="">一块<a class="" href="https://tuyaopen.ai/zh/docs/hardware/tuya-t5/t5-ai-board/overview-t5-ai-board">涂鸦 T5AI-Board</a>或<a href="https://www.waveshare.com/wiki/T5-E1-Touch-AMOLED-1.75" target="_blank" rel="noopener noreferrer" class="">微雪 T5-E1-Touch-AMOLED-1.75</a>。</li>
+<li class="">一张 FAT32 格式的 microSD 卡（TF 卡），用来存放本地模型和鱼缸存档。</li>
+<li class="">一台电脑和一根支持数据传输的 USB-C 线，用于烧录固件。如果电脑没有读卡槽，再准备一个 microSD 读卡器拷贝模型。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="开启工位外挂局">开启工位外挂局<a href="https://tuyaopen.ai/zh/blog/ai-deskbuddy-challenge#%E5%BC%80%E5%90%AF%E5%B7%A5%E4%BD%8D%E5%A4%96%E6%8C%82%E5%B1%80" class="hash-link" aria-label="开启工位外挂局的直接链接" title="开启工位外挂局的直接链接" translate="no">​</a></h2>
+<p>无论你想做一台会议小助手，还是养一条爱串门的鱼，都欢迎带上创意<a href="https://ckoba4rn.jsjform.com/f/mUY4Zs" target="_blank" rel="noopener noreferrer" class="">填写报名表</a>，<a href="https://qr61.cn/o2AS7Y/q0wwVep" target="_blank" rel="noopener noreferrer" class="">加入赛事交流群</a>。</p>
+<p>感谢云谷中心、杭州 AI 工坊和魔搭社区对本次活动的支持。</p>]]></content:encoded>
+            <category>TuyaOpen</category>
+            <category>Contest</category>
+        </item>
         <item>
             <title><![CDATA[HackStorm Hackathon 2026]]></title>
             <link>https://tuyaopen.ai/zh/blog/HackStorm-Hackathon-2026</link>
